@@ -1,7 +1,7 @@
 // Offline support. Online, every request goes to the network first (revalidating
 // past the host's 10-minute HTTP cache), so a new version shows up on the next
 // load. Offline, the last copy saved in the cache is served instead.
-const CACHE = "qiz-v4";
+const CACHE = "qiz-v5";
 const FILES = ["./", "index.html", "style.css", "app.js", "questions.json",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 

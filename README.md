@@ -7,11 +7,17 @@ General Ignorance round. Play alone, or with friends with one phone as the host.
 It's a plain web app (HTML, CSS, JavaScript, no build step) that installs on Android as an app
 and works offline.
 
-## Difficulty
+## Menu: difficulty and topics
 
-Pick **Easy**, **Medium**, **Hard** or **Mixed** at the top; it applies to every mode. Each
-question has a level, and a game only uses that level unless it runs out, when it tops up from
-the nearest one.
+The start page is just **Play now** and **General Ignorance only**. Everything else is in the ☰
+menu (or tap the settings line under the buttons):
+
+- **Difficulty:** Easy, Medium, Hard or Mixed, for every mode. A game uses that level and only
+  tops up from the nearest one if it runs out.
+- **Topics:** Animals, Space, Chemistry, Human body, Science & nature, History, Geography,
+  Food & drink, Words & culture. Narrow topics can mean shorter games, and best scores are only
+  recorded with all topics on.
+- **Play with friends**, your best scores, and how to play.
 
 ## Playing alone
 
@@ -22,7 +28,7 @@ phones you can share your score at the end.
 
 ## Playing with friends
 
-1. Under "Play with friends", enter 2–6 players and choose how many main and General Ignorance questions to play.
+1. Tap "Playing with friends?" on the start page (or Play with friends in the menu) and enter 2–6 players and choose how many main and General Ignorance questions to play.
 2. Read each question and its options out loud.
 3. When someone answers, tap their name, then the answer they gave:
    - right: +10, and the answer and an explanation appear
@@ -43,6 +49,7 @@ All questions are in `questions.json`:
   "id": "gi-camel-hump",          // unique and stable (it's how "seen" is tracked)
   "round": "gi",                  // "main" or "gi" (General Ignorance)
   "difficulty": 1,                // 1 easy, 2 medium, 3 hard
+  "topic": "animals",             // a key of TOPICS in app.js
   "q": "What does a camel keep in its hump?",
   "options": ["Fat", "Water", "Air", "Milk"],   // 2–6, shuffled when shown
   "answer": 0,                    // index of the right option

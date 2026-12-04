@@ -175,3 +175,42 @@ button.hero { font-size: 1.4rem; min-height: 72px; margin: 22px 0 8px; }
 h2.section { margin: 34px 0 4px; }
 .option.picked { outline: 3px solid var(--text); outline-offset: 2px; }
 button.gi-button { margin-top: 14px; min-height: 56px; font-weight: 700; border: 2px solid var(--bad); background: transparent; }
+
+/* Home header and menu */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar h1 { margin: 0; }
+.menu-button { width: 52px; height: 52px; padding: 0; font-size: 1.5rem; background: var(--panel); }
+.back { min-height: 44px; padding: 8px 14px; }
+button.link { background: none; padding: 10px 0; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; width: 100%; }
+button.link.small { width: auto; padding: 4px 0; min-height: 0; font-size: 0.85rem; }
+button.link:disabled { opacity: 0.4; text-decoration: none; }
+.settings-chip {
+  display: block; margin: 18px auto 4px; padding: 8px 16px; min-height: 40px;
+  border-radius: 999px; background: var(--panel); font-size: 0.9rem;
+}
+.row-between { display: flex; justify-content: space-between; align-items: center; }
+
+body.menu-open { overflow: hidden; }
+.scrim { position: fixed; inset: 0; background: rgba(5, 4, 15, 0.6); z-index: 20; animation: fade 0.2s ease-out; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 21;
+  width: min(360px, 88vw); overflow-y: auto;
+  background: var(--bg); border-left: 1px solid var(--panel-2);
+  padding: max(16px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.4);
+}
+.drawer.enter { animation: slide-in 0.22s ease-out; }
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .drawer.enter, .scrim { animation: none; } }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.drawer-head h2 { margin: 0; }
+.drawer .close { width: 44px; min-height: 44px; padding: 0; }
+.drawer section { padding: 16px 0; border-top: 1px solid var(--panel-2); }
+.drawer h3 { margin: 0; font-size: 1rem; }
+.drawer .seg button { font-size: 0.9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-toggle { padding: 8px 12px; min-height: 40px; border-radius: 999px; font-size: 0.9rem; border: 1px solid var(--panel-2); background: transparent; }
+.chip-toggle[aria-pressed=true] { background: var(--accent); color: #1a1600; border-color: var(--accent); font-weight: 600; }
+.best-list { list-style: none; margin: 0; padding: 0; }
+.best-list li { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.95rem; }

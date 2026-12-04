@@ -18,6 +18,18 @@ const DIFFICULTIES = { easy: 1, medium: 2, hard: 3, mixed: null };
 const DIFF_LABELS = { easy: "Easy", medium: "Medium", hard: "Hard", mixed: "Mixed" };
 const LEVEL_NAMES = { 1: "Easy", 2: "Medium", 3: "Hard" };
 const NAMES_KEY = "qiz.players.v1";
+const TOPICS_KEY = "qiz.topics.v1";
+const TOPICS = {
+  animals: "Animals",
+  space: "Space",
+  chemistry: "Chemistry",
+  body: "Human body",
+  science: "Science & nature",
+  history: "History",
+  geography: "Geography",
+  food: "Food & drink",
+  culture: "Words & culture",
+};
 const COLORS = ["#ff8a3d", "#4dc3ff", "#c77dff", "#3ddc84", "#ff5c8a", "#ffd23f"];
 const POINTS_CORRECT = 10;
 const POINTS_TRAP = -10;
@@ -30,6 +42,7 @@ let state = null;        // the saved game
 let undoStack = [];
 let awardMode = false;   // next scoreboard tap awards interesting points
 let setup = loadSetup();
+let ui = { screen: "home", menu: false, menuJustOpened: false, keepScroll: false };
 
 // ---------- helpers ----------
 
@@ -72,10 +85,18 @@ function loadSetup() {
   return {
     names: Array.isArray(names) && names.length >= 2 ? names : ["", "", ""],
     difficulty: DIFFICULTIES.hasOwnProperty(localStorage.getItem(DIFF_KEY)) ? localStorage.getItem(DIFF_KEY) : "mixed",
+    topics: loadTopics(),
     mainCount: 10,
     giCount: 5,
   };
 }
+
+function loadTopics() {
+  const saved = readJSON(TOPICS_KEY, null);
+  const valid = Array.isArray(saved) ? Object.keys(TOPICS).filter(t => saved.includes(t)) : [];
+  return valid.length ? valid : Object.keys(TOPICS);
+}
+function saveTopics() { localStorage.setItem(TOPICS_KEY, JSON.stringify(setup.topics)); }
 
 function signed(n) { return n > 0 ? `+${n}` : String(n); }
 
@@ -141,14 +162,15 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 
 // ---------- game logic ----------
 
-// Picks `count` questions from a round at the chosen difficulty. Unseen
+// Picks `count` questions from a round, from the chosen topics, at the chosen
+// difficulty (fewer if the topics don't have enough). Unseen
 // questions at that difficulty come first, then seen ones, and only if the
 // level runs out entirely does it borrow from the nearest level.
-function pickQuestions(round, count, difficulty = "mixed") {
+function pickQuestions(round, count, difficulty = "mixed", topics = Object.keys(TOPICS)) {
   if (count <= 0) return [];
   const target = DIFFICULTIES[difficulty] ?? null;
   const dist = q => (target == null ? 0 : Math.abs((q.difficulty ?? 2) - target));
-  const pool = questions.filter(q => q.round === round);
+  const pool = questions.filter(q => q.round === round && topics.includes(q.topic));
   const exact = pool.filter(q => dist(q) === 0);
   const seen = new Set(readJSON(SEEN_KEY, []));
   if (exact.filter(q => !seen.has(q.id)).length < count) {
@@ -179,12 +201,19 @@ function markSeen(id) {
 function startGame(names, mode = "panel", variant = "standard") {
   const counts = mode === "solo" ? SOLO[variant] : setup;
   const difficulty = setup.difficulty;
-  const main = pickQuestions("main", counts.mainCount, difficulty).map(id => ({ id, round: "main" }));
-  const gi = pickQuestions("gi", counts.giCount, difficulty).map(id => ({ id, round: "gi" }));
+  const topics = setup.topics.slice();
+  const main = pickQuestions("main", counts.mainCount, difficulty, topics).map(id => ({ id, round: "main" }));
+  const gi = pickQuestions("gi", counts.giCount, difficulty, topics).map(id => ({ id, round: "gi" }));
+  if (!main.length && !gi.length) {
+    alert("None of the chosen topics have questions for this game. Pick more topics in the menu.");
+    return;
+  }
+  ui.menu = false;
   state = {
     mode,
     variant,
     difficulty,
+    allTopics: topics.length === Object.keys(TOPICS).length,
     stats: { correct: 0, traps: 0 },
     players: names.map((name, i) => ({ name, score: 0, color: COLORS[i % COLORS.length] })),
     queue: main.concat(gi),
@@ -328,19 +357,85 @@ function quit() {
 
 function render() {
   const app = document.getElementById("app");
+  const drawerScroll = document.querySelector(".drawer")?.scrollTop ?? 0;
   let view;
-  if (!state) view = setupView();
+  if (!state) view = ui.screen === "panel" ? panelView() : homeView();
   else if (state.phase === "intro") view = introView();
   else if (state.phase === "question") view = questionView();
   else view = endView();
   app.replaceChildren(...[view].flat(Infinity).filter(Boolean));
-  window.scrollTo(0, 0);
+  // The menu lives outside <main> so the page underneath can't be tabbed into.
+  document.getElementById("menu-root").replaceChildren(...(ui.menu && !state ? menuView() : []));
+  document.body.classList.toggle("menu-open", ui.menu && !state);
+  if (ui.menu && !state) {
+    const drawer = document.querySelector(".drawer");
+    drawer.scrollTop = drawerScroll;
+    if (ui.menuJustOpened) { drawer.classList.add("enter"); drawer.querySelector("button")?.focus(); }
+    ui.menuJustOpened = false;
+  } else if (!ui.keepScroll) {
+    window.scrollTo(0, 0);
+  }
+  ui.keepScroll = false;
 }
 
-function setupView() {
-  const saved = readJSON(SAVE_KEY, null);
-  const names = setup.names;
+function openMenu() { ui.menu = true; ui.menuJustOpened = true; ui.keepScroll = true; render(); }
+function closeMenu() { ui.menu = false; ui.keepScroll = true; render(); document.querySelector(".menu-button")?.focus(); }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ui.menu) closeMenu(); });
 
+function allTopics() { return setup.topics.length === Object.keys(TOPICS).length; }
+
+function settingsSummary() {
+  const topics = allTopics() ? "All topics"
+    : setup.topics.length === 1 ? TOPICS[setup.topics[0]]
+    : `${setup.topics.length} topics`;
+  return `${DIFF_LABELS[setup.difficulty]} · ${topics}`;
+}
+
+function bestFor(variant) {
+  if (!allTopics()) return "";
+  const b = readBest()[bestKey(variant, setup.difficulty)];
+  return b != null ? ` Best: ${b}.` : "";
+}
+
+function resumeCard() {
+  const saved = readJSON(SAVE_KEY, null);
+  if (!saved || saved.phase === "end") return null;
+  const label = saved.mode === "solo"
+    ? `Game in progress (${SOLO[saved.variant ?? "standard"].label}): ${saved.players[0].score} points, question ${Math.max(saved.idx + 1, 1)} of ${saved.queue.length}`
+    : `Game in progress: ${saved.players.map(p => `${p.name} ${p.score}`).join(", ")}`;
+  return h("div", { class: "card" },
+    h("p", {}, label),
+    h("div", { class: "row" },
+      h("button", { class: "primary", onclick: () => { state = saved; undoStack = []; keepAwake(); render(); } }, "Resume"),
+      h("button", { class: "ghost", onclick: () => { localStorage.removeItem(SAVE_KEY); render(); } }, "Discard"),
+    ),
+  );
+}
+
+function homeView() {
+  return [
+    h("header", { class: "topbar" },
+      h("h1", {}, "Qiz"),
+      h("button", {
+        class: "menu-button", "aria-label": "Menu: difficulty, topics, play with friends",
+        "aria-expanded": String(ui.menu), "aria-controls": "menu", onclick: openMenu,
+      }, h("span", { "aria-hidden": "true" }, "☰")),
+    ),
+    h("p", { class: "muted" }, "The quiz where the obvious answer loses points."),
+    h("button", { class: "primary wide hero", onclick: () => startSolo("standard") }, "Play now"),
+    h("p", { class: "muted small center" },
+      `${SOLO.standard.mainCount} questions, then ${SOLO.standard.giCount} General Ignorance.${bestFor("standard")}`),
+    h("button", { class: "wide gi-button", onclick: () => startSolo("gi") }, "General Ignorance only"),
+    h("p", { class: "muted small center" },
+      `${SOLO.gi.giCount} questions everyone thinks they know the answer to.${bestFor("gi")}`),
+    h("button", { class: "settings-chip", onclick: openMenu }, settingsSummary(), h("span", { class: "muted" }, " · change")),
+    resumeCard(),
+    h("button", { class: "link", onclick: () => { ui.screen = "panel"; render(); } }, "Playing with friends? Host a panel game →"),
+  ];
+}
+
+function panelView() {
+  const names = setup.names;
   const list = h("div", { class: "stack" });
   const drawList = () => {
     list.replaceChildren(...names.map((n, i) => h("div", { class: "player-row" },
@@ -369,46 +464,14 @@ function setupView() {
     }, String(v)))),
   );
 
-  const start = () => {
-    const cleaned = names.map((n, i) => n.trim() || `Player ${i + 1}`);
-    startGame(cleaned);
-  };
-
-  const best = readBest();
-  const bestFor = variant => {
-    const b = best[bestKey(variant, setup.difficulty)];
-    return b != null ? ` Best: ${b}.` : "";
-  };
-  const savedLabel = saved && (saved.mode === "solo"
-    ? `Game in progress (${SOLO[saved.variant ?? "standard"].label}): ${saved.players[0].score} points, question ${Math.max(saved.idx + 1, 1)} of ${saved.queue.length}`
-    : `Game in progress: ${saved.players.map(p => `${p.name} ${p.score}`).join(", ")}`);
-
   return [
-    h("h1", {}, "Qiz"),
-    h("p", { class: "muted" }, "The quiz where the obvious answer loses points."),
-    h("div", { class: "stack", style: "margin-top:18px" },
-      h("div", { class: "muted small" }, "Difficulty"),
-      h("div", { class: "seg" }, Object.keys(DIFFICULTIES).map(d => h("button", {
-        "aria-pressed": String(setup.difficulty === d),
-        onclick: () => { setup.difficulty = d; localStorage.setItem(DIFF_KEY, d); render(); },
-      }, DIFF_LABELS[d]))),
+    h("header", { class: "topbar" },
+      h("button", { class: "ghost back", onclick: () => { ui.screen = "home"; render(); } }, "← Back"),
+      h("button", { class: "menu-button", "aria-label": "Menu", "aria-expanded": String(ui.menu), onclick: openMenu },
+        h("span", { "aria-hidden": "true" }, "☰")),
     ),
-    h("button", { class: "primary wide hero", onclick: () => startSolo("standard") }, "Play now"),
-    h("p", { class: "muted small center" },
-      `${SOLO.standard.mainCount} questions, then ${SOLO.standard.giCount} General Ignorance. ` +
-      `Right +${POINTS_CORRECT}, the obvious wrong answer ${POINTS_TRAP}.${bestFor("standard")}`),
-    h("button", { class: "wide gi-button", onclick: () => startSolo("gi") }, "General Ignorance only"),
-    h("p", { class: "muted small center" },
-      `${SOLO.gi.giCount} questions everyone thinks they know the answer to.${bestFor("gi")}`),
-    saved && saved.phase !== "end" ? h("div", { class: "card" },
-      h("p", {}, savedLabel),
-      h("div", { class: "row" },
-        h("button", { class: "primary", onclick: () => { state = saved; undoStack = []; keepAwake(); render(); } }, "Resume"),
-        h("button", { class: "ghost", onclick: () => { localStorage.removeItem(SAVE_KEY); render(); } }, "Discard"),
-      ),
-    ) : null,
-    h("h2", { class: "section" }, "Play with friends"),
-    h("p", { class: "muted small" }, "One phone hosts: read the questions out, tap who answered and what they said. Uses the difficulty above."),
+    h("h2", { class: "section", style: "margin-top:8px" }, "Play with friends"),
+    h("p", { class: "muted small" }, "One phone hosts: read the questions out, tap who answered and what they said."),
     h("div", { class: "card stack" },
       h("h2", {}, "Panel"),
       list,
@@ -421,20 +484,98 @@ function setupView() {
       h("h2", {}, "Game"),
       seg("Main questions", "mainCount", [5, 10, 15, 20]),
       seg("General Ignorance (final round)", "giCount", [0, 3, 5, 8]),
+      h("button", { class: "settings-chip", onclick: openMenu }, settingsSummary(), h("span", { class: "muted" }, " · change")),
     ),
-    h("button", { class: "wide", onclick: start }, "Start panel game"),
-    h("details", { class: "card" },
-      h("summary", {}, "How to play"),
-      h("p", {}, "On your own: tap Play now and pick an answer for each question. You get one choice; " +
-        `right scores ${POINTS_CORRECT}, the obvious-but-wrong trap costs ${-POINTS_TRAP}, anything else scores nothing.`),
-      h("p", {}, "With friends: one phone, one host. The host reads each question and the options out loud."),
-      h("p", {}, "When a panellist answers, tap their name, then tap the answer they gave. A right answer scores " +
-        `${POINTS_CORRECT}. A plain wrong answer scores nothing and the question stays open for the others.`),
-      h("p", {}, `Most questions hide an obvious-but-wrong answer. Say it and you lose ${-POINTS_TRAP} points. ` +
-        "Scores below zero are allowed and encouraged."),
-      h("p", {}, `Tap ★ then a name to give ${POINTS_INTERESTING} points for an interesting answer, right or wrong. ` +
-        "↶ undoes the last scoring tap."),
-      h("p", {}, "The last round is General Ignorance: questions everybody thinks they know the answer to."),
+    h("button", {
+      class: "primary wide",
+      onclick: () => startGame(names.map((n, i) => n.trim() || `Player ${i + 1}`)),
+    }, "Start panel game"),
+  ];
+}
+
+function topicNote(matching, atLevel) {
+  const level = DIFFICULTIES[setup.difficulty] != null ? DIFF_LABELS[setup.difficulty].toLowerCase() : null;
+  let note = `${matching.length} questions in ${allTopics() ? "all topics" : "these topics"}`;
+  if (level) note += `, ${atLevel.length} of them ${level}`;
+  note += ".";
+  if (level && atLevel.length < matching.length && atLevel.length < 40) note += ` Other levels fill in if ${level} runs out.`;
+  const main = matching.filter(q => q.round === "main").length;
+  const gi = matching.filter(q => q.round === "gi").length;
+  if (main < SOLO.standard.mainCount || gi < SOLO.gi.giCount) note += " Some games will be shorter than usual.";
+  if (!allTopics()) note += " Best scores only count with all topics.";
+  return note;
+}
+
+function menuView() {
+  const matching = questions.filter(q => setup.topics.includes(q.topic));
+  const atLevel = matching.filter(q => DIFFICULTIES[setup.difficulty] == null || q.difficulty === DIFFICULTIES[setup.difficulty]);
+  const toggleTopic = t => {
+    const on = setup.topics.includes(t);
+    if (on && setup.topics.length === 1) return; // keep at least one
+    setup.topics = on ? setup.topics.filter(x => x !== t) : Object.keys(TOPICS).filter(x => x === t || setup.topics.includes(x));
+    saveTopics();
+    render();
+  };
+  const best = readBest();
+  const bestRows = Object.keys(SOLO).flatMap(v => Object.keys(DIFFICULTIES)
+    .filter(d => best[bestKey(v, d)] != null)
+    .map(d => h("li", {}, h("span", {}, `${SOLO[v].label} · ${DIFF_LABELS[d]}`), h("strong", {}, best[bestKey(v, d)]))));
+
+  return [
+    h("div", { class: "scrim", onclick: closeMenu }),
+    h("aside", { class: "drawer", id: "menu", role: "dialog", "aria-modal": "true", "aria-label": "Menu" },
+      h("div", { class: "drawer-head" },
+        h("h2", {}, "Menu"),
+        h("button", { class: "ghost close", "aria-label": "Close menu", onclick: closeMenu }, "✕"),
+      ),
+
+      h("section", { class: "stack" },
+        h("h3", {}, "Difficulty"),
+        h("div", { class: "seg" }, Object.keys(DIFFICULTIES).map(d => h("button", {
+          "aria-pressed": String(setup.difficulty === d),
+          onclick: () => { setup.difficulty = d; localStorage.setItem(DIFF_KEY, d); render(); },
+        }, DIFF_LABELS[d]))),
+      ),
+
+      h("section", { class: "stack" },
+        h("div", { class: "row-between" },
+          h("h3", {}, "Topics"),
+          h("button", {
+            class: "link small", disabled: allTopics(),
+            onclick: () => { setup.topics = Object.keys(TOPICS); saveTopics(); render(); },
+          }, "Select all"),
+        ),
+        h("div", { class: "chips" }, Object.entries(TOPICS).map(([t, label]) => h("button", {
+          class: "chip-toggle", "aria-pressed": String(setup.topics.includes(t)), onclick: () => toggleTopic(t),
+        }, label))),
+        h("p", { class: "muted small" }, topicNote(matching, atLevel)),
+      ),
+
+      h("section", { class: "stack" },
+        h("h3", {}, "Play with friends"),
+        h("p", { class: "muted small" }, "One phone hosts a panel game for 2–6 players."),
+        h("button", { class: "wide", onclick: () => { ui.menu = false; ui.screen = "panel"; render(); } }, "Set up a panel game"),
+      ),
+
+      bestRows.length ? h("section", { class: "stack" },
+        h("h3", {}, "Your best scores"),
+        h("ul", { class: "best-list" }, bestRows),
+      ) : null,
+
+      h("section", { class: "stack" },
+        h("details", {},
+          h("summary", {}, "How to play"),
+          h("p", {}, "On your own: tap Play now and pick an answer for each question. You get one choice; " +
+            `right scores ${POINTS_CORRECT}, the obvious-but-wrong trap costs ${-POINTS_TRAP}, anything else scores nothing.`),
+          h("p", {}, "With friends: one phone, one host. The host reads each question and the options out loud. " +
+            "When a panellist answers, tap their name, then the answer they gave. A plain wrong answer scores nothing " +
+            "and the question stays open for the others."),
+          h("p", {}, `Tap ★ then a name to give ${POINTS_INTERESTING} points for an interesting answer, right or wrong. ` +
+            "↶ undoes the last scoring tap."),
+          h("p", {}, "The last round is General Ignorance: questions everybody thinks they know the answer to. " +
+            "Scores below zero are allowed and encouraged."),
+        ),
+      ),
     ),
   ];
 }
@@ -554,7 +695,8 @@ function soloEndView() {
   const score = state.players[0].score;
   const variant = state.variant ?? "standard";
   const difficulty = state.difficulty ?? "mixed";
-  if (!state.bestSaved) {
+  const countsForBest = state.allTopics !== false; // a topic-limited game isn't comparable
+  if (countsForBest && !state.bestSaved) {
     const best = readBest();
     const key = bestKey(variant, difficulty);
     state.prevBest = best[key] ?? null;
@@ -577,11 +719,13 @@ function soloEndView() {
   return [
     h("div", { class: "big-title" }, `${score} points`),
     h("p", { class: "muted" }, verdict),
-    h("p", { class: "muted small" }, `${SOLO[variant].label} · ${DIFF_LABELS[difficulty]}`),
+    h("p", { class: "muted small" }, `${SOLO[variant].label} · ${DIFF_LABELS[difficulty]}${countsForBest ? "" : " · chosen topics"}`),
     h("div", { class: "card" },
       h("p", {}, `Right: ${correct} of ${state.queue.length}`),
       h("p", {}, `Fell for the obvious answer: ${traps}`),
-      h("p", { class: newBest ? "badge" : "muted" }, newBest ? "New personal best!" : `Your best: ${Math.max(state.prevBest, score)}`),
+      countsForBest
+        ? h("p", { class: newBest ? "badge" : "muted" }, newBest ? "New personal best!" : `Your best: ${Math.max(state.prevBest, score)}`)
+        : h("p", { class: "muted" }, "Best scores only count with all topics."),
     ),
     h("div", { class: "stack", style: "margin-top:20px" },
       h("button", { class: "primary wide", onclick: () => startSolo(variant) }, "Play again"),
