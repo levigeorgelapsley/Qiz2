@@ -1,0 +1,51 @@
+# Qiz
+
+A panel quiz in the style of the classic British comedy panel show: points for right answers,
+a penalty for the obvious-but-wrong answer, bonus points for interesting answers, and a final
+General Ignorance round. One phone acts as the host; everyone else just talks.
+
+It's a plain web app (HTML, CSS, JavaScript, no build step) that installs on Android as an app
+and works offline.
+
+## Playing
+
+1. Enter 2–6 players and choose how many main and General Ignorance questions to play.
+2. Read each question and its options out loud.
+3. When someone answers, tap their name, then the answer they gave:
+   - right: +10, and the answer and an explanation appear
+   - the trap (the obvious wrong answer): −10, with an alarm, and the question stays open
+   - any other wrong answer: 0, and the question stays open
+4. **★ +5** then a name gives a bonus for an interesting answer. **↶ Undo** reverses the last scoring tap.
+5. **Nobody knows: reveal** shows the answer without scoring.
+
+The game is saved as you go, so a reload or a closed tab can be resumed. Questions you've seen
+are remembered on the device and not repeated until the round's pool runs out.
+
+## Questions
+
+All questions are in `questions.json`:
+
+```jsonc
+{
+  "id": "gi-camel-hump",          // unique and stable (it's how "seen" is tracked)
+  "round": "gi",                  // "main" or "gi" (General Ignorance)
+  "q": "What does a camel keep in its hump?",
+  "options": ["Fat", "Water", "Air", "Milk"],   // 2–6, shuffled when shown
+  "answer": 0,                    // index of the right option
+  "trap": 1,                      // index of the obvious wrong option, or null
+  "points": 10,                   // optional, defaults to 10
+  "fact": "The hump is a store of fat…"
+}
+```
+
+## Running it
+
+Locally: `python3 -m http.server 8100` in this folder, then open http://localhost:8100.
+
+On an Android phone it has to be served over HTTPS (or from localhost) for "Install app" and
+offline mode to work. Any static host does: GitHub Pages, Cloudflare Pages, Netlify, or a web
+server on your own machine with a trusted certificate. Open the page in Chrome, then use
+⋮ → **Add to Home screen / Install app**.
+
+After changing files, bump `CACHE` in `sw.js` if you want installed copies to pick up
+the change on the next launch rather than the one after.
