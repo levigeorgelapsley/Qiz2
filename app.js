@@ -7,6 +7,8 @@
 
 const SAVE_KEY = "qiz.game.v1";
 const SEEN_KEY = "qiz.seen.v1";
+const BEST_KEY = "qiz.best.v1";
+const SOLO = { mainCount: 10, giCount: 5 };
 const NAMES_KEY = "qiz.players.v1";
 const COLORS = ["#ff8a3d", "#4dc3ff", "#c77dff", "#3ddc84", "#ff5c8a", "#ffd23f"];
 const POINTS_CORRECT = 10;
@@ -151,10 +153,13 @@ function markSeen(id) {
   localStorage.setItem(SEEN_KEY, JSON.stringify([...seen]));
 }
 
-function startGame(names) {
-  const main = pickQuestions("main", setup.mainCount).map(id => ({ id, round: "main" }));
-  const gi = pickQuestions("gi", setup.giCount).map(id => ({ id, round: "gi" }));
+function startGame(names, mode = "panel") {
+  const counts = mode === "solo" ? SOLO : setup;
+  const main = pickQuestions("main", counts.mainCount).map(id => ({ id, round: "main" }));
+  const gi = pickQuestions("gi", counts.giCount).map(id => ({ id, round: "gi" }));
   state = {
+    mode,
+    stats: { correct: 0, traps: 0 },
     players: names.map((name, i) => ({ name, score: 0, color: COLORS[i % COLORS.length] })),
     queue: main.concat(gi),
     idx: -1,
@@ -162,7 +167,7 @@ function startGame(names) {
     q: null,
   };
   undoStack = [];
-  localStorage.setItem(NAMES_KEY, JSON.stringify(names));
+  if (mode === "panel") localStorage.setItem(NAMES_KEY, JSON.stringify(names));
   keepAwake();
   advance();
 }
@@ -187,11 +192,18 @@ function advance() {
       buzzer: null,     // player index answering now
       resolved: false,
       winner: null,     // player index who got it right
+      picked: null,     // solo: the option the player chose
     };
     markSeen(q.id);
   }
   save();
   render();
+}
+
+function isSolo() { return state?.mode === "solo"; }
+
+function startSolo() {
+  startGame(["You"], "solo");
 }
 
 function startRound() {
@@ -222,7 +234,7 @@ function tapPlayer(i) {
     render();
     return;
   }
-  if (state.phase !== "question" || state.q.resolved) return;
+  if (isSolo() || state.phase !== "question" || state.q.resolved) return;
   state.q.buzzer = state.q.buzzer === i ? null : i;
   render();
 }
@@ -230,26 +242,32 @@ function tapPlayer(i) {
 function tapOption(opt) {
   const q = byId.get(state.queue[state.idx].id);
   const s = state.q;
+  if (isSolo()) s.buzzer = 0;
   if (s.resolved || s.tried[opt] || s.buzzer == null) return;
-  snapshot();
+  if (!isSolo()) snapshot();
   const p = state.players[s.buzzer];
+  const who = isSolo() ? "" : `${p.name} `;
+  state.stats ??= { correct: 0, traps: 0 };
   if (opt === q.answer) {
     const pts = q.points ?? POINTS_CORRECT;
     p.score += pts;
     s.resolved = true;
     s.winner = s.buzzer;
+    state.stats.correct++;
     sounds.good();
-    flash("good", "Correct!", `${p.name} ${signed(pts)}`);
+    flash("good", "Correct!", `${who}${signed(pts)}`);
   } else if (opt === q.trap) {
     p.score += POINTS_TRAP;
     s.tried[opt] = "trap";
+    state.stats.traps++;
     sounds.trap();
     navigator.vibrate?.([200, 100, 200, 100, 400]);
-    flash("trap", "The obvious answer!", `${p.name} ${signed(POINTS_TRAP)}`);
+    flash("trap", "The obvious answer!", `${who}${signed(POINTS_TRAP)}`);
   } else {
     s.tried[opt] = "wrong";
     sounds.wrong();
   }
+  if (isSolo()) { s.picked = opt; s.resolved = true; } // one choice per question when playing alone
   s.buzzer = null;
   save();
   render();
@@ -264,8 +282,8 @@ function reveal() {
 }
 
 function endGameEarly() {
-  if (!confirm("End this game and show the scores?")) return;
-  snapshot();
+  if (!confirm(isSolo() ? "End this game and see your score?" : "End this game and show the scores?")) return;
+  if (!isSolo()) snapshot();
   state.phase = "end";
   save();
   render();
@@ -330,16 +348,27 @@ function setupView() {
     startGame(cleaned);
   };
 
+  const best = readJSON(BEST_KEY, null);
+  const savedLabel = saved && (saved.mode === "solo"
+    ? `Game in progress: ${saved.players[0].score} points, question ${saved.idx + 1} of ${saved.queue.length}`
+    : `Game in progress: ${saved.players.map(p => `${p.name} ${p.score}`).join(", ")}`);
+
   return [
     h("h1", {}, "Qiz"),
-    h("p", { class: "muted" }, "The panel quiz where the obvious answer loses points."),
+    h("p", { class: "muted" }, "The quiz where the obvious answer loses points."),
+    h("button", { class: "primary wide hero", onclick: startSolo }, "Play now"),
+    h("p", { class: "muted small center" },
+      `${SOLO.mainCount + SOLO.giCount} questions. Right answers +${POINTS_CORRECT}, the obvious wrong answer ${POINTS_TRAP}.`,
+      best != null ? ` Your best: ${best}.` : null),
     saved && saved.phase !== "end" ? h("div", { class: "card" },
-      h("p", {}, `Game in progress: ${saved.players.map(p => `${p.name} ${p.score}`).join(", ")}`),
+      h("p", {}, savedLabel),
       h("div", { class: "row" },
         h("button", { class: "primary", onclick: () => { state = saved; undoStack = []; keepAwake(); render(); } }, "Resume"),
         h("button", { class: "ghost", onclick: () => { localStorage.removeItem(SAVE_KEY); render(); } }, "Discard"),
       ),
     ) : null,
+    h("h2", { class: "section" }, "Play with friends"),
+    h("p", { class: "muted small" }, "One phone hosts: read the questions out, tap who answered and what they said."),
     h("div", { class: "card stack" },
       h("h2", {}, "Panel"),
       list,
@@ -353,13 +382,15 @@ function setupView() {
       seg("Main questions", "mainCount", [5, 10, 15, 20]),
       seg("General Ignorance (final round)", "giCount", [0, 3, 5, 8]),
     ),
-    h("button", { class: "primary wide", onclick: start }, "Start game"),
+    h("button", { class: "wide", onclick: start }, "Start panel game"),
     h("details", { class: "card" },
       h("summary", {}, "How to play"),
-      h("p", {}, "One phone, one host. The host reads each question and the options out loud."),
+      h("p", {}, "On your own: tap Play now and pick an answer for each question. You get one choice; " +
+        `right scores ${POINTS_CORRECT}, the obvious-but-wrong trap costs ${-POINTS_TRAP}, anything else scores nothing.`),
+      h("p", {}, "With friends: one phone, one host. The host reads each question and the options out loud."),
       h("p", {}, "When a panellist answers, tap their name, then tap the answer they gave. A right answer scores " +
         `${POINTS_CORRECT}. A plain wrong answer scores nothing and the question stays open for the others.`),
-      h("p", {}, `Every question hides one obvious-but-wrong answer. Say it and you lose ${-POINTS_TRAP} points. ` +
+      h("p", {}, `Most questions hide an obvious-but-wrong answer. Say it and you lose ${-POINTS_TRAP} points. ` +
         "Scores below zero are allowed and encouraged."),
       h("p", {}, `Tap ★ then a name to give ${POINTS_INTERESTING} points for an interesting answer, right or wrong. ` +
         "↶ undoes the last scoring tap."),
@@ -373,7 +404,7 @@ function scoreboard({ pickable }) {
     const selected = state.q && state.q.buzzer === i;
     const classes = ["chip"];
     if (selected) classes.push("selected");
-    if (awardMode || (pickable && state.q.buzzer == null)) classes.push("pulse");
+    if (!isSolo() && (awardMode || (pickable && state.q.buzzer == null))) classes.push("pulse");
     return h("button", {
       class: classes.join(" "), style: `--c:${p.color}`,
       "aria-pressed": selected ? "true" : null,
@@ -386,6 +417,7 @@ function scoreboard({ pickable }) {
 }
 
 function toolbar(extra = []) {
+  if (isSolo()) return h("div", { class: "toolbar" }, h("button", { class: "ghost", onclick: endGameEarly }, "End game"));
   return h("div", { class: "toolbar" },
     h("button", {
       class: awardMode ? "on" : "", "aria-pressed": String(awardMode),
@@ -408,7 +440,9 @@ function introView() {
     h("div", { class: "card" },
       isGi
         ? h("p", {}, `${count} questions everyone thinks they know. The obvious answer is almost always wrong, and it costs ${-POINTS_TRAP} points.`)
-        : h("p", {}, `${count} questions. Right answers score ${POINTS_CORRECT}, the obvious wrong answer costs ${-POINTS_TRAP}, and interesting answers can earn a bonus.`),
+        : isSolo()
+          ? h("p", {}, `${count} questions, one choice each. Right answers score ${POINTS_CORRECT}. Watch out for the obvious-but-wrong answer: it costs ${-POINTS_TRAP}.`)
+          : h("p", {}, `${count} questions. Right answers score ${POINTS_CORRECT}, the obvious wrong answer costs ${-POINTS_TRAP}, and interesting answers can earn a bonus.`),
     ),
     h("button", { class: "primary wide", onclick: startRound }, "Begin"),
     toolbar(),
@@ -423,7 +457,12 @@ function questionView() {
   const total = state.queue.length;
 
   let prompt;
-  if (s.resolved) prompt = s.winner != null ? `${state.players[s.winner].name} got it.` : "Answer revealed.";
+  if (isSolo()) {
+    if (!s.resolved) prompt = "Pick an answer.";
+    else if (s.picked === q.answer) prompt = `Correct! +${q.points ?? POINTS_CORRECT}`;
+    else if (s.picked === q.trap) prompt = `The obvious answer. ${POINTS_TRAP}`;
+    else prompt = "Not quite. No points.";
+  } else if (s.resolved) prompt = s.winner != null ? `${state.players[s.winner].name} got it.` : "Answer revealed.";
   else if (awardMode) prompt = "Tap a player to award the interesting-answer bonus.";
   else if (s.buzzer == null) prompt = "Who's answering? Tap their name.";
   else prompt = `What did ${state.players[s.buzzer].name} say?`;
@@ -436,9 +475,10 @@ function questionView() {
     if (s.resolved && opt === q.answer) { cls.push("correct"); tag = "Answer"; }
     else if (tried === "trap" || (s.resolved && opt === q.trap)) { cls.push("trap"); tag = "Trap"; }
     else if (tried === "wrong") cls.push("wrong");
+    if (isSolo() && s.resolved && opt === s.picked) { cls.push("picked"); tag = tag ? `${tag} · yours` : "Yours"; }
     return h("button", {
       class: cls.join(" "),
-      disabled: !s.resolved && (s.buzzer == null || !!tried) ? true : null,
+      disabled: !isSolo() && !s.resolved && (s.buzzer == null || !!tried) ? true : null,
       onclick: () => tapOption(opt),
     },
       h("span", { class: "letter" }, letters[pos]),
@@ -459,15 +499,52 @@ function questionView() {
     s.resolved
       ? [
           h("div", { class: "card fact" }, h("p", {}, q.fact)),
-          h("button", { class: "primary wide", onclick: advance }, num === total ? "Final scores" : "Next question"),
+          h("button", { class: "primary wide", onclick: advance }, num === total ? (isSolo() ? "See your score" : "Final scores") : "Next question"),
         ]
+      : isSolo() ? null
       : h("button", { class: "ghost wide", style: "margin-top:12px", onclick: reveal }, "Nobody knows: reveal"),
     toolbar(),
   ];
 }
 
+function soloEndView() {
+  const score = state.players[0].score;
+  const prevBest = readJSON(BEST_KEY, null);
+  if (!state.bestSaved) {
+    state.prevBest = prevBest;
+    if (prevBest == null || score > prevBest) localStorage.setItem(BEST_KEY, JSON.stringify(score));
+    state.bestSaved = true;
+    save();
+  }
+  const newBest = state.prevBest == null || score > state.prevBest;
+  const { correct = 0, traps = 0 } = state.stats ?? {};
+  let verdict;
+  if (score < 0) verdict = "In the red. A proud tradition.";
+  else if (traps === 0) verdict = "Not fooled once. Suspiciously good.";
+  else if (correct >= state.queue.length * 0.7) verdict = "Very interesting.";
+  else verdict = "Not bad at all.";
+  const shareText = `I scored ${score} on Qiz and fell for the obvious answer ${traps} time${traps === 1 ? "" : "s"}.`;
+  return [
+    h("div", { class: "big-title" }, `${score} points`),
+    h("p", { class: "muted" }, verdict),
+    h("div", { class: "card" },
+      h("p", {}, `Right: ${correct} of ${state.queue.length}`),
+      h("p", {}, `Fell for the obvious answer: ${traps}`),
+      h("p", { class: newBest ? "badge" : "muted" }, newBest ? "New personal best!" : `Your best: ${Math.max(state.prevBest, score)}`),
+    ),
+    h("div", { class: "stack", style: "margin-top:20px" },
+      h("button", { class: "primary wide", onclick: startSolo }, "Play again"),
+      navigator.share
+        ? h("button", { class: "wide", onclick: () => navigator.share({ text: shareText, url: location.href.split("#")[0] }).catch(() => {}) }, "Share your score")
+        : null,
+      h("button", { class: "ghost wide", onclick: quit }, "Back to start"),
+    ),
+  ];
+}
+
 function endView() {
   wakeLock?.release();
+  if (isSolo()) return soloEndView();
   const ranked = state.players.map((p, i) => ({ ...p, i })).sort((a, b) => b.score - a.score);
   const top = ranked[0].score;
   const winners = ranked.filter(p => p.score === top);

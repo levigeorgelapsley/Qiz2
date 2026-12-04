@@ -1,6 +1,6 @@
 // Offline support: serve from cache straight away, refresh the cache in the
 // background so updated questions show up on the next launch.
-const CACHE = "qiz-v1";
+const CACHE = "qiz-v2";
 const FILES = ["./", "index.html", "style.css", "app.js", "questions.json",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 

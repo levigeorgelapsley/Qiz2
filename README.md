@@ -2,14 +2,20 @@
 
 A panel quiz in the style of the classic British comedy panel show: points for right answers,
 a penalty for the obvious-but-wrong answer, bonus points for interesting answers, and a final
-General Ignorance round. One phone acts as the host; everyone else just talks.
+General Ignorance round. Play alone, or with friends with one phone as the host.
 
 It's a plain web app (HTML, CSS, JavaScript, no build step) that installs on Android as an app
 and works offline.
 
-## Playing
+## Playing alone
 
-1. Enter 2–6 players and choose how many main and General Ignorance questions to play.
+Tap **Play now**: 10 main questions and 5 General Ignorance, one choice each. Right +10,
+the trap −10, any other wrong answer 0. Your best score is remembered on the device, and on
+phones you can share your score at the end.
+
+## Playing with friends
+
+1. Under "Play with friends", enter 2–6 players and choose how many main and General Ignorance questions to play.
 2. Read each question and its options out loud.
 3. When someone answers, tap their name, then the answer they gave:
    - right: +10, and the answer and an explanation appear
