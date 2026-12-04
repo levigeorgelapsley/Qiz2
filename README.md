@@ -7,10 +7,17 @@ General Ignorance round. Play alone, or with friends with one phone as the host.
 It's a plain web app (HTML, CSS, JavaScript, no build step) that installs on Android as an app
 and works offline.
 
+## Difficulty
+
+Pick **Easy**, **Medium**, **Hard** or **Mixed** at the top; it applies to every mode. Each
+question has a level, and a game only uses that level unless it runs out, when it tops up from
+the nearest one.
+
 ## Playing alone
 
-Tap **Play now**: 10 main questions and 5 General Ignorance, one choice each. Right +10,
-the trap −10, any other wrong answer 0. Your best score is remembered on the device, and on
+Tap **Play now**: 10 main questions and 5 General Ignorance, one choice each. Or tap
+**General Ignorance only** for 10 General Ignorance questions. Right +10,
+the trap −10, any other wrong answer 0. Your best score for each mode and difficulty is remembered on the device, and on
 phones you can share your score at the end.
 
 ## Playing with friends
@@ -35,6 +42,7 @@ All questions are in `questions.json`:
 {
   "id": "gi-camel-hump",          // unique and stable (it's how "seen" is tracked)
   "round": "gi",                  // "main" or "gi" (General Ignorance)
+  "difficulty": 1,                // 1 easy, 2 medium, 3 hard
   "q": "What does a camel keep in its hump?",
   "options": ["Fat", "Water", "Air", "Milk"],   // 2–6, shuffled when shown
   "answer": 0,                    // index of the right option

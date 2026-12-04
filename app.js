@@ -8,7 +8,15 @@
 const SAVE_KEY = "qiz.game.v1";
 const SEEN_KEY = "qiz.seen.v1";
 const BEST_KEY = "qiz.best.v1";
-const SOLO = { mainCount: 10, giCount: 5 };
+const DIFF_KEY = "qiz.difficulty.v1";
+// Solo game types: the standard game, or General Ignorance only.
+const SOLO = {
+  standard: { mainCount: 10, giCount: 5, label: "Standard" },
+  gi: { mainCount: 0, giCount: 10, label: "General Ignorance only" },
+};
+const DIFFICULTIES = { easy: 1, medium: 2, hard: 3, mixed: null };
+const DIFF_LABELS = { easy: "Easy", medium: "Medium", hard: "Hard", mixed: "Mixed" };
+const LEVEL_NAMES = { 1: "Easy", 2: "Medium", 3: "Hard" };
 const NAMES_KEY = "qiz.players.v1";
 const COLORS = ["#ff8a3d", "#4dc3ff", "#c77dff", "#3ddc84", "#ff5c8a", "#ffd23f"];
 const POINTS_CORRECT = 10;
@@ -63,6 +71,7 @@ function loadSetup() {
   const names = readJSON(NAMES_KEY, null);
   return {
     names: Array.isArray(names) && names.length >= 2 ? names : ["", "", ""],
+    difficulty: DIFFICULTIES.hasOwnProperty(localStorage.getItem(DIFF_KEY)) ? localStorage.getItem(DIFF_KEY) : "mixed",
     mainCount: 10,
     giCount: 5,
   };
@@ -132,20 +141,34 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 
 // ---------- game logic ----------
 
-function pickQuestions(round, count) {
+// Picks `count` questions from a round at the chosen difficulty. Unseen
+// questions at that difficulty come first, then seen ones, and only if the
+// level runs out entirely does it borrow from the nearest level.
+function pickQuestions(round, count, difficulty = "mixed") {
+  if (count <= 0) return [];
+  const target = DIFFICULTIES[difficulty] ?? null;
+  const dist = q => (target == null ? 0 : Math.abs((q.difficulty ?? 2) - target));
   const pool = questions.filter(q => q.round === round);
+  const exact = pool.filter(q => dist(q) === 0);
   const seen = new Set(readJSON(SEEN_KEY, []));
-  let fresh = shuffle(pool.filter(q => !seen.has(q.id)));
-  if (fresh.length < count) {
-    // Ran out of unseen questions in this round: forget them and start again,
-    // keeping the unseen ones first.
-    const used = pool.filter(q => seen.has(q.id));
-    used.forEach(q => seen.delete(q.id));
+  if (exact.filter(q => !seen.has(q.id)).length < count) {
+    // Ran out of unseen questions at this level: forget them and start again.
+    exact.forEach(q => seen.delete(q.id));
     localStorage.setItem(SEEN_KEY, JSON.stringify([...seen]));
-    fresh = fresh.concat(shuffle(used));
   }
-  return fresh.slice(0, count).map(q => q.id);
+  return shuffle(pool)
+    .map(q => ({ q, key: dist(q) * 2 + (seen.has(q.id) ? 1 : 0) }))
+    .sort((a, b) => a.key - b.key) // stable, so the shuffle survives within each group
+    .slice(0, count)
+    .map(x => x.q.id);
 }
+
+function readBest() {
+  const v = readJSON(BEST_KEY, null);
+  if (typeof v === "number") return { "standard:mixed": v }; // from before difficulty levels
+  return v && typeof v === "object" ? v : {};
+}
+function bestKey(variant, difficulty) { return `${variant}:${difficulty}`; }
 
 function markSeen(id) {
   const seen = new Set(readJSON(SEEN_KEY, []));
@@ -153,12 +176,15 @@ function markSeen(id) {
   localStorage.setItem(SEEN_KEY, JSON.stringify([...seen]));
 }
 
-function startGame(names, mode = "panel") {
-  const counts = mode === "solo" ? SOLO : setup;
-  const main = pickQuestions("main", counts.mainCount).map(id => ({ id, round: "main" }));
-  const gi = pickQuestions("gi", counts.giCount).map(id => ({ id, round: "gi" }));
+function startGame(names, mode = "panel", variant = "standard") {
+  const counts = mode === "solo" ? SOLO[variant] : setup;
+  const difficulty = setup.difficulty;
+  const main = pickQuestions("main", counts.mainCount, difficulty).map(id => ({ id, round: "main" }));
+  const gi = pickQuestions("gi", counts.giCount, difficulty).map(id => ({ id, round: "gi" }));
   state = {
     mode,
+    variant,
+    difficulty,
     stats: { correct: 0, traps: 0 },
     players: names.map((name, i) => ({ name, score: 0, color: COLORS[i % COLORS.length] })),
     queue: main.concat(gi),
@@ -202,8 +228,8 @@ function advance() {
 
 function isSolo() { return state?.mode === "solo"; }
 
-function startSolo() {
-  startGame(["You"], "solo");
+function startSolo(variant = "standard") {
+  startGame(["You"], "solo", variant);
 }
 
 function startRound() {
@@ -348,18 +374,32 @@ function setupView() {
     startGame(cleaned);
   };
 
-  const best = readJSON(BEST_KEY, null);
+  const best = readBest();
+  const bestFor = variant => {
+    const b = best[bestKey(variant, setup.difficulty)];
+    return b != null ? ` Best: ${b}.` : "";
+  };
   const savedLabel = saved && (saved.mode === "solo"
-    ? `Game in progress: ${saved.players[0].score} points, question ${saved.idx + 1} of ${saved.queue.length}`
+    ? `Game in progress (${SOLO[saved.variant ?? "standard"].label}): ${saved.players[0].score} points, question ${Math.max(saved.idx + 1, 1)} of ${saved.queue.length}`
     : `Game in progress: ${saved.players.map(p => `${p.name} ${p.score}`).join(", ")}`);
 
   return [
     h("h1", {}, "Qiz"),
     h("p", { class: "muted" }, "The quiz where the obvious answer loses points."),
-    h("button", { class: "primary wide hero", onclick: startSolo }, "Play now"),
+    h("div", { class: "stack", style: "margin-top:18px" },
+      h("div", { class: "muted small" }, "Difficulty"),
+      h("div", { class: "seg" }, Object.keys(DIFFICULTIES).map(d => h("button", {
+        "aria-pressed": String(setup.difficulty === d),
+        onclick: () => { setup.difficulty = d; localStorage.setItem(DIFF_KEY, d); render(); },
+      }, DIFF_LABELS[d]))),
+    ),
+    h("button", { class: "primary wide hero", onclick: () => startSolo("standard") }, "Play now"),
     h("p", { class: "muted small center" },
-      `${SOLO.mainCount + SOLO.giCount} questions. Right answers +${POINTS_CORRECT}, the obvious wrong answer ${POINTS_TRAP}.`,
-      best != null ? ` Your best: ${best}.` : null),
+      `${SOLO.standard.mainCount} questions, then ${SOLO.standard.giCount} General Ignorance. ` +
+      `Right +${POINTS_CORRECT}, the obvious wrong answer ${POINTS_TRAP}.${bestFor("standard")}`),
+    h("button", { class: "wide gi-button", onclick: () => startSolo("gi") }, "General Ignorance only"),
+    h("p", { class: "muted small center" },
+      `${SOLO.gi.giCount} questions everyone thinks they know the answer to.${bestFor("gi")}`),
     saved && saved.phase !== "end" ? h("div", { class: "card" },
       h("p", {}, savedLabel),
       h("div", { class: "row" },
@@ -368,7 +408,7 @@ function setupView() {
       ),
     ) : null,
     h("h2", { class: "section" }, "Play with friends"),
-    h("p", { class: "muted small" }, "One phone hosts: read the questions out, tap who answered and what they said."),
+    h("p", { class: "muted small" }, "One phone hosts: read the questions out, tap who answered and what they said. Uses the difficulty above."),
     h("div", { class: "card stack" },
       h("h2", {}, "Panel"),
       list,
@@ -491,7 +531,10 @@ function questionView() {
     scoreboard({ pickable: !s.resolved }),
     h("div", { class: "meta" },
       h("span", {}, `Question ${num} of ${total}`),
-      isGi ? h("span", { class: "badge" }, "General Ignorance") : null,
+      h("span", {},
+        isGi ? h("span", { class: "badge" }, "General Ignorance") : null,
+        isGi ? " · " : null,
+        LEVEL_NAMES[q.difficulty] ?? ""),
     ),
     h("div", { class: "question" }, q.q),
     h("div", { class: "prompt" }, prompt),
@@ -509,10 +552,16 @@ function questionView() {
 
 function soloEndView() {
   const score = state.players[0].score;
-  const prevBest = readJSON(BEST_KEY, null);
+  const variant = state.variant ?? "standard";
+  const difficulty = state.difficulty ?? "mixed";
   if (!state.bestSaved) {
-    state.prevBest = prevBest;
-    if (prevBest == null || score > prevBest) localStorage.setItem(BEST_KEY, JSON.stringify(score));
+    const best = readBest();
+    const key = bestKey(variant, difficulty);
+    state.prevBest = best[key] ?? null;
+    if (state.prevBest == null || score > state.prevBest) {
+      best[key] = score;
+      localStorage.setItem(BEST_KEY, JSON.stringify(best));
+    }
     state.bestSaved = true;
     save();
   }
@@ -523,17 +572,19 @@ function soloEndView() {
   else if (traps === 0) verdict = "Not fooled once. Suspiciously good.";
   else if (correct >= state.queue.length * 0.7) verdict = "Very interesting.";
   else verdict = "Not bad at all.";
-  const shareText = `I scored ${score} on Qiz and fell for the obvious answer ${traps} time${traps === 1 ? "" : "s"}.`;
+  const label = `${variant === "gi" ? "General Ignorance, " : ""}${DIFF_LABELS[difficulty].toLowerCase()}`;
+  const shareText = `I scored ${score} on Qiz (${label}) and fell for the obvious answer ${traps} time${traps === 1 ? "" : "s"}.`;
   return [
     h("div", { class: "big-title" }, `${score} points`),
     h("p", { class: "muted" }, verdict),
+    h("p", { class: "muted small" }, `${SOLO[variant].label} · ${DIFF_LABELS[difficulty]}`),
     h("div", { class: "card" },
       h("p", {}, `Right: ${correct} of ${state.queue.length}`),
       h("p", {}, `Fell for the obvious answer: ${traps}`),
       h("p", { class: newBest ? "badge" : "muted" }, newBest ? "New personal best!" : `Your best: ${Math.max(state.prevBest, score)}`),
     ),
     h("div", { class: "stack", style: "margin-top:20px" },
-      h("button", { class: "primary wide", onclick: startSolo }, "Play again"),
+      h("button", { class: "primary wide", onclick: () => startSolo(variant) }, "Play again"),
       navigator.share
         ? h("button", { class: "wide", onclick: () => navigator.share({ text: shareText, url: location.href.split("#")[0] }).catch(() => {}) }, "Share your score")
         : null,

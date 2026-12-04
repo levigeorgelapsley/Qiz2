@@ -1,419 +1,123 @@
 [
-  {
-    "id": "gi-senses",
-    "round": "gi",
-    "q": "How many senses does a human have?",
-    "options": ["Far more than five", "Five", "Three", "Seven exactly"],
-    "answer": 0, "trap": 1,
-    "fact": "Sight, hearing, taste, smell and touch are only the famous ones. Balance, proprioception (knowing where your limbs are), temperature, pain and hunger are senses too; counts usually run from about nine to over twenty."
-  },
-  {
-    "id": "gi-polar-bear-skin",
-    "round": "gi",
-    "q": "What colour is a polar bear's skin?",
-    "options": ["Black", "White", "Pink", "Pale grey"],
-    "answer": 0, "trap": 1,
-    "fact": "Under the fur the skin is black, which helps absorb heat. The fur isn't really white either: each hair is translucent and scatters light, so it looks white."
-  },
-  {
-    "id": "gi-light-bulb",
-    "round": "gi",
-    "q": "Who invented the light bulb?",
-    "options": ["No single person: many inventors, decades before Edison", "Thomas Edison", "Nikola Tesla", "Benjamin Franklin"],
-    "answer": 0, "trap": 1,
-    "fact": "Incandescent lamps were demonstrated by many inventors through the 1800s, and Joseph Swan was showing working bulbs in Britain at the same time as Edison. Edison's achievement was a long-lasting bulb and the electrical system to sell it."
-  },
-  {
-    "id": "gi-lightning",
-    "round": "gi",
-    "q": "How often does lightning strike the same place twice?",
-    "options": ["Often: tall buildings get hit many times a year", "Never", "Once a century at most", "Only during the same storm"],
-    "answer": 0, "trap": 1,
-    "fact": "Lightning favours tall, pointed, conductive things, so it keeps coming back. The Empire State Building is struck around twenty times a year."
-  },
-  {
-    "id": "gi-largest-desert",
-    "round": "gi",
-    "q": "What is the largest desert in the world?",
-    "options": ["Antarctica", "The Sahara", "The Gobi", "The Arabian Desert"],
-    "answer": 0, "trap": 1,
-    "fact": "A desert is defined by how little precipitation it gets, not by heat or sand. Antarctica gets almost none and covers about 14 million km²; the Arctic comes second. The Sahara is the largest hot desert."
-  },
-  {
-    "id": "gi-fortune-cookies",
-    "round": "gi",
-    "q": "Where were fortune cookies first made?",
-    "options": ["California, based on a Japanese cracker", "China", "Hong Kong", "Singapore"],
-    "answer": 0, "trap": 1,
-    "fact": "They were popularised in California in the early 1900s, probably by Japanese immigrants adapting a Japanese cracker called tsujiura senbei. They are largely unknown in China."
-  },
-  {
-    "id": "gi-goldfish-memory",
-    "round": "gi",
-    "q": "How long is a goldfish's memory?",
-    "options": ["Months", "Three seconds", "Ten seconds", "A day"],
-    "answer": 0, "trap": 1,
-    "fact": "Goldfish can be trained to respond to sounds, lights and feeding times, and experiments show they remember those things for months."
-  },
-  {
-    "id": "gi-visible-from-moon",
-    "round": "gi",
-    "q": "Which man-made structure can you see from the Moon with the naked eye?",
-    "options": ["None of them", "The Great Wall of China", "The Pyramids of Giza", "The Palm Jumeirah in Dubai"],
-    "answer": 0, "trap": 1,
-    "fact": "From the Moon you can make out continents, clouds and oceans, and nothing built by people. The Great Wall is long but only a few metres wide, and hard to spot even from low Earth orbit."
-  },
-  {
-    "id": "gi-most-pyramids",
-    "round": "gi",
-    "q": "Which country has the most pyramids?",
-    "options": ["Sudan", "Egypt", "Mexico", "Peru"],
-    "answer": 0, "trap": 1,
-    "fact": "The ancient Kingdom of Kush built around 200 to 255 pyramids in what is now Sudan, roughly twice as many as Egypt. They are smaller and steeper than Egypt's."
-  },
-  {
-    "id": "gi-viking-helmets",
-    "round": "gi",
-    "q": "What did Viking warriors have on their helmets?",
-    "options": ["Nothing in particular: they were plain", "Horns", "Wings", "Antlers"],
-    "answer": 0, "trap": 1,
-    "fact": "No horned Viking battle helmet has ever been found. The horns took off in the 19th century, helped along by costume designs for Wagner's Ring cycle in 1876."
-  },
-  {
-    "id": "gi-capital-australia",
-    "round": "gi",
-    "q": "What is the capital of Australia?",
-    "options": ["Canberra", "Sydney", "Melbourne", "Perth"],
-    "answer": 0, "trap": 1,
-    "fact": "Canberra was purpose-built as a compromise because Sydney and Melbourne couldn't agree which of them should be the capital. Parliament moved there in 1927."
-  },
-  {
-    "id": "gi-napoleon",
-    "round": "gi",
-    "q": "How tall was Napoleon?",
-    "options": ["About average for his time", "Unusually short", "Unusually tall", "Nobody recorded it"],
-    "answer": 0, "trap": 1,
-    "fact": "He was recorded as 5 foot 2 in French units, which is about 5 foot 7 (1.70 m) in English measurements: average or slightly above for a Frenchman of his day. British cartoonists did the rest."
-  },
-  {
-    "id": "gi-bats-blind",
-    "round": "gi",
-    "q": "How good is a bat's eyesight?",
-    "options": ["They can see, and many see well", "They're blind", "They see only in infrared", "They can only tell light from dark"],
-    "answer": 0, "trap": 1,
-    "fact": "No bat is blind. Many use echolocation as well as sight, and big fruit bats, which don't echolocate at all, have large eyes and excellent night vision."
-  },
-  {
-    "id": "gi-hottest-planet",
-    "round": "gi",
-    "q": "Which is the hottest planet in the Solar System?",
-    "options": ["Venus", "Mercury", "Mars", "Jupiter"],
-    "answer": 0, "trap": 1,
-    "fact": "Venus has a thick carbon dioxide atmosphere that traps heat, keeping its surface around 465 °C, hotter than Mercury even though Mercury is closer to the Sun."
-  },
-  {
-    "id": "gi-camel-hump",
-    "round": "gi",
-    "q": "What does a camel keep in its hump?",
-    "options": ["Fat", "Water", "Air", "Milk"],
-    "answer": 0, "trap": 1,
-    "fact": "The hump is a store of fat, which the camel can draw on for energy when food is scarce. Keeping fat in one place also helps it stay cool elsewhere."
-  },
-  {
-    "id": "gi-elementary",
-    "round": "gi",
-    "q": "In Conan Doyle's stories, who says \"Elementary, my dear Watson\"?",
-    "options": ["Nobody: the line never appears", "Sherlock Holmes", "Mycroft Holmes", "Inspector Lestrade"],
-    "answer": 0, "trap": 1,
-    "fact": "Holmes says \"Elementary\" and \"my dear Watson\" separately, but never together in the original stories. The full phrase comes from later adaptations."
-  },
-  {
-    "id": "gi-tallest-mountain",
-    "round": "gi",
-    "q": "Measured from base to summit, which is the tallest mountain on Earth?",
-    "options": ["Mauna Kea", "Mount Everest", "K2", "Kilimanjaro"],
-    "answer": 0, "trap": 1,
-    "fact": "Everest's summit is the highest above sea level, but Mauna Kea in Hawaii rises over 10,000 m from its base on the ocean floor, more than a kilometre taller than Everest."
-  },
-  {
-    "id": "gi-swallowed-gum",
-    "round": "gi",
-    "q": "What happens to chewing gum if you swallow it?",
-    "options": ["It passes through in a few days", "It stays in your stomach for seven years", "It dissolves completely", "It wraps around your intestines"],
-    "answer": 0, "trap": 1,
-    "fact": "The gum base isn't digested, but it moves through the gut and comes out like anything else. Only swallowing a lot at once is a problem."
-  },
-  {
-    "id": "gi-ten-percent-brain",
-    "round": "gi",
-    "q": "How much of your brain do you use?",
-    "options": ["Virtually all of it", "About 10%", "About 50%", "Around a third"],
-    "answer": 0, "trap": 1,
-    "fact": "Brain scans show activity across the whole brain over a day, and damage to almost any part causes problems. There is no dormant 90% waiting to be unlocked."
-  },
-  {
-    "id": "gi-black-box",
-    "round": "gi",
-    "q": "What colour is an aircraft's black box flight recorder?",
-    "options": ["Bright orange", "Black", "Silver", "Red and white"],
-    "answer": 0, "trap": 1,
-    "fact": "Flight recorders are painted bright orange so they are easier to find in wreckage."
-  },
-  {
-    "id": "gi-bull-red",
-    "round": "gi",
-    "q": "What makes a bull charge at a matador's cape?",
-    "options": ["The way it moves", "The colour red", "The smell of the cloth", "The noise of the crowd"],
-    "answer": 0, "trap": 1,
-    "fact": "Cattle are red-green colour blind. In tests bulls charge capes of any colour that are waved at them and ignore a still red one."
-  },
-  {
-    "id": "gi-chameleon",
-    "round": "gi",
-    "q": "Why do chameleons mainly change colour?",
-    "options": ["To signal mood and control temperature", "To match their background", "To attract insects", "Because they're shedding skin"],
-    "answer": 0, "trap": 1,
-    "fact": "Colour changes are mostly for communication, such as showing aggression or courting, and for warming up or cooling down. Their resting colours happen to blend in already."
-  },
-  {
-    "id": "gi-carrots",
-    "round": "gi",
-    "q": "What colour were the first cultivated carrots?",
-    "options": ["Purple or yellow", "Orange", "Red", "Green"],
-    "answer": 0, "trap": 1,
-    "fact": "Early carrots grown in Central Asia were purple and yellow. Orange varieties were bred much later, and Dutch growers made them the standard."
-  },
-  {
-    "id": "gi-states-of-matter",
-    "round": "gi",
-    "q": "How many states of matter are there?",
-    "options": ["More than three: plasma counts, and there are others", "Three: solid, liquid and gas", "Two", "Exactly one"],
-    "answer": 0, "trap": 1,
-    "fact": "Plasma, the state stars are made of, is the most common state of visible matter in the universe. Physicists also make exotic states in the lab, such as Bose–Einstein condensates."
-  },
-
-  {
-    "id": "m-flying-mammal",
-    "round": "main",
-    "q": "What is the only mammal capable of true flight?",
-    "options": ["The bat", "The flying squirrel", "The colugo (flying lemur)", "The sugar glider"],
-    "answer": 0, "trap": 1,
-    "fact": "Flying squirrels, colugos and sugar gliders only glide. Bats are the only mammals that flap to gain height and stay airborne."
-  },
-  {
-    "id": "m-koala-fingerprints",
-    "round": "main",
-    "q": "Which animal has fingerprints so like ours they could confuse a crime scene?",
-    "options": ["The koala", "The sloth", "The raccoon", "The otter"],
-    "answer": 0, "trap": null,
-    "fact": "Koala fingerprints have loops and whorls very like human ones, even under a microscope. They evolved separately from ours, probably to help grip branches and leaves."
-  },
-  {
-    "id": "m-crows",
-    "round": "main",
-    "q": "What is the collective noun for a group of crows?",
-    "options": ["A murder", "A parliament", "An unkindness", "A charm"],
-    "answer": 0, "trap": null,
-    "fact": "A parliament is for owls, an unkindness for ravens and a charm for goldfinches. Many of these names come from late-medieval hunting books and were never everyday words."
-  },
-  {
-    "id": "m-wombat",
-    "round": "main",
-    "q": "What shape is wombat poo?",
-    "options": ["Cubes", "Spirals", "Flat discs", "Perfect spheres"],
-    "answer": 0, "trap": null,
-    "fact": "The last part of a wombat's intestine has stiffer and softer sections that shape the droppings into cubes. Wombats leave them on rocks and logs to mark territory, and cubes don't roll off."
-  },
-  {
-    "id": "m-octopus-hearts",
-    "round": "main",
-    "q": "How many hearts does an octopus have?",
-    "options": ["Three", "One", "Two", "Eight"],
-    "answer": 0, "trap": null,
-    "fact": "Two hearts pump blood through the gills and a third pumps it round the body. Their blood is blue, because it carries oxygen using copper rather than iron."
-  },
-  {
-    "id": "m-banana-berry",
-    "round": "main",
-    "q": "Which of these is a berry, botanically speaking?",
-    "options": ["Banana", "Strawberry", "Raspberry", "Blackberry"],
-    "answer": 0, "trap": 1,
-    "fact": "To a botanist a berry is a fleshy fruit grown from a single ovary, so bananas, grapes, tomatoes and even aubergines count. Strawberries, raspberries and blackberries don't."
-  },
-  {
-    "id": "m-first-orbit",
-    "round": "main",
-    "q": "What was the first animal to orbit the Earth?",
-    "options": ["Laika the dog", "Fruit flies", "Ham the chimpanzee", "A cat called Félicette"],
-    "answer": 0, "trap": 1,
-    "fact": "Fruit flies were the first animals sent into space, in 1947, but they went up and came straight back down. Laika was the first to go into orbit, aboard Sputnik 2 in 1957."
-  },
-  {
-    "id": "m-scotland-animal",
-    "round": "main",
-    "q": "What is the national animal of Scotland?",
-    "options": ["The unicorn", "The red deer", "The golden eagle", "The Highland cow"],
-    "answer": 0, "trap": null,
-    "fact": "The unicorn has been a Scottish heraldic symbol since at least the 1400s, and it still holds up one side of the royal coat of arms used in Scotland."
-  },
-  {
-    "id": "m-shortest-war",
-    "round": "main",
-    "q": "How long did the shortest war in recorded history last?",
-    "options": ["Under an hour", "Six days", "A single day", "Two weeks"],
-    "answer": 0, "trap": 1,
-    "fact": "The Anglo-Zanzibar War of 1896 lasted roughly 38 to 45 minutes before the Sultan's side surrendered. The Six-Day War, in 1967, was long by comparison."
-  },
-  {
-    "id": "m-widest",
-    "round": "main",
-    "q": "Which of these is the widest?",
-    "options": ["Russia", "Pluto", "Australia", "The Moon"],
-    "answer": 0, "trap": 1,
-    "fact": "Russia stretches about 9,000 km from west to east. Australia is about 4,000 km across, the Moon 3,474 km and Pluto only about 2,377 km."
-  },
-  {
-    "id": "m-hippo-sweat",
-    "round": "main",
-    "q": "What colour is the oily substance hippos ooze to protect their skin?",
-    "options": ["Reddish orange", "Clear", "Green", "Milky white"],
-    "answer": 0, "trap": null,
-    "fact": "It is sometimes called blood sweat, though it is neither blood nor sweat. The pigments in it act as a sunscreen and help keep germs away."
-  },
-  {
-    "id": "m-shark-bones",
-    "round": "main",
-    "q": "How many bones does a shark have?",
-    "options": ["None", "About 100", "About 200, like us", "About 300"],
-    "answer": 0, "trap": null,
-    "fact": "A shark's skeleton is made of cartilage, the same flexible stuff as your nose and ears. That makes it lighter and helps sharks stay buoyant."
-  },
-  {
-    "id": "m-venus-day",
-    "round": "main",
-    "q": "Which planet takes longer to spin once on its axis than to go round the Sun?",
-    "options": ["Venus", "Jupiter", "Mars", "Neptune"],
-    "answer": 0, "trap": null,
-    "fact": "Venus takes about 243 Earth days to turn once but only about 225 to orbit the Sun. It also spins backwards compared with most of the planets."
-  },
-  {
-    "id": "m-tittle",
-    "round": "main",
-    "q": "What is the dot over a lowercase i or j called?",
-    "options": ["A tittle", "A jot", "A serif", "A diaeresis"],
-    "answer": 0, "trap": null,
-    "fact": "A tittle is any small mark like that, which is where the phrase \"to a T\" may come from: \"to a tittle\", meaning exactly."
-  },
-  {
-    "id": "m-time-zones",
-    "round": "main",
-    "q": "Counting overseas territories, which country uses the most time zones?",
-    "options": ["France", "Russia", "The United States", "China"],
-    "answer": 0, "trap": 1,
-    "fact": "Thanks to territories from French Polynesia to Réunion, France uses 12 time zones, 13 if you count its Antarctic claim. Russia has 11. China, though it is very wide, uses only one."
-  },
-  {
-    "id": "m-hippo-phobia",
-    "round": "main",
-    "q": "What is hippopotomonstrosesquippedaliophobia the fear of?",
-    "options": ["Long words", "Hippopotamuses", "Monsters", "Horses"],
-    "answer": 0, "trap": 1,
-    "fact": "It's a joke word built from \"sesquipedalian\", meaning long-worded. Calling the fear of long words that is deliberately cruel."
-  },
-  {
-    "id": "m-state-letter",
-    "round": "main",
-    "q": "Which letter doesn't appear in the name of any US state?",
-    "options": ["Q", "Z", "J", "X"],
-    "answer": 0, "trap": 1,
-    "fact": "Z is in Arizona, J in New Jersey and X in Texas and New Mexico. Q is the only letter missing from all fifty."
-  },
-  {
-    "id": "m-elephant-jump",
-    "round": "main",
-    "q": "Which of these animals can't jump?",
-    "options": ["The elephant", "The horse", "The goat", "The kangaroo"],
-    "answer": 0, "trap": null,
-    "fact": "Adult elephants are too heavy, and their leg bones point straight down without the springy angles jumping needs. Even running, they always keep one foot on the ground."
-  },
-  {
-    "id": "m-flamingos",
-    "round": "main",
-    "q": "What can a group of flamingos be called?",
-    "options": ["A flamboyance", "A pinkness", "A parade", "A ballet"],
-    "answer": 0, "trap": null,
-    "fact": "Flamingos are pink because of pigments in the algae and shrimp they eat. Kept on a different diet, they gradually fade to white."
-  },
-  {
-    "id": "m-canada-lakes",
-    "round": "main",
-    "q": "Which country has the most lakes?",
-    "options": ["Canada", "Finland", "Sweden", "Russia"],
-    "answer": 0, "trap": 1,
-    "fact": "Finland is called the land of a thousand lakes, but Canada has more lakes than the rest of the world put together, possibly more than half of all the lakes on Earth."
-  },
-  {
-    "id": "m-mars-sunset",
-    "round": "main",
-    "q": "What colour is a sunset on Mars?",
-    "options": ["Blue", "Red", "Green", "Purple"],
-    "answer": 0, "trap": 1,
-    "fact": "Martian daytime skies are butterscotch, but fine dust scatters blue light forward near the Sun, so sunsets glow blue. NASA's rovers have photographed them."
-  },
-  {
-    "id": "m-sharks-trees",
-    "round": "main",
-    "q": "Which of these appeared on Earth first?",
-    "options": ["Sharks", "Trees", "Dinosaurs", "Flowers"],
-    "answer": 0, "trap": 1,
-    "fact": "The earliest sharks date back around 450 million years. The first trees appeared about 385 million years ago, dinosaurs about 230 million and flowering plants later still."
-  },
-  {
-    "id": "m-cleopatra",
-    "round": "main",
-    "q": "Which was closer in time to Cleopatra?",
-    "options": ["The first Moon landing", "The building of the Great Pyramid of Giza", "They're about the same distance"],
-    "answer": 0, "trap": 1,
-    "fact": "The Great Pyramid was built around 2560 BC, about 2,500 years before Cleopatra died in 30 BC. The Moon landing in 1969 was about 2,000 years after her."
-  },
-  {
-    "id": "m-oxford-aztecs",
-    "round": "main",
-    "q": "Which is older?",
-    "options": ["Oxford University", "The Aztec city of Tenochtitlan", "They started in the same century"],
-    "answer": 0, "trap": 1,
-    "fact": "Teaching was going on at Oxford by 1096, and it was growing fast by 1167. Tenochtitlan, the Aztec capital, wasn't founded until 1325."
-  },
-  {
-    "id": "m-common-bird",
-    "round": "main",
-    "q": "What is the most numerous bird in the world?",
-    "options": ["The chicken", "The house sparrow", "The pigeon", "The starling"],
-    "answer": 0, "trap": 1,
-    "fact": "There are over 20 billion chickens alive at any one time, several for every human. The commonest wild birds number in the billions, not tens of billions."
-  },
-  {
-    "id": "m-croissant",
-    "round": "main",
-    "q": "Which country did the croissant's crescent-shaped ancestor come from?",
-    "options": ["Austria", "France", "Italy", "Belgium"],
-    "answer": 0, "trap": 1,
-    "fact": "The croissant grew out of the Austrian kipferl. An Austrian, August Zang, opened a Viennese bakery in Paris around 1838, and French bakers later made it with flaky puff pastry."
-  },
-  {
-    "id": "m-pac-man",
-    "round": "main",
-    "q": "What was the arcade character Pac-Man originally called in Japan?",
-    "options": ["Puck-Man", "Munch-Man", "Paku", "Yellow-Man"],
-    "answer": 0, "trap": null,
-    "fact": "The name comes from \"paku paku\", the Japanese sound for munching. It was changed for America over fears vandals would scratch out part of the P on arcade cabinets."
-  },
-  {
-    "id": "m-mars-moons",
-    "round": "main",
-    "q": "How many moons does Mars have?",
-    "options": ["Two", "None", "One", "Twelve"],
-    "answer": 0, "trap": null,
-    "fact": "Phobos and Deimos, named after the Greek words for fear and dread, are small lumpy objects possibly captured from the asteroid belt. Phobos is slowly spiralling inwards."
-  }
+  {"id": "gi-senses", "round": "gi", "difficulty": 1, "q": "How many senses does a human have?", "options": ["Far more than five", "Five", "Three", "Seven exactly"], "answer": 0, "trap": 1, "fact": "Sight, hearing, taste, smell and touch are only the famous ones. Balance, proprioception (knowing where your limbs are), temperature, pain and hunger are senses too; counts usually run from about nine to over twenty."},
+  {"id": "gi-light-bulb", "round": "gi", "difficulty": 1, "q": "Who invented the light bulb?", "options": ["No single person: many inventors, decades before Edison", "Thomas Edison", "Nikola Tesla", "Benjamin Franklin"], "answer": 0, "trap": 1, "fact": "Incandescent lamps were demonstrated by many inventors through the 1800s, and Joseph Swan was showing working bulbs in Britain at the same time as Edison. Edison's achievement was a long-lasting bulb and the electrical system to sell it."},
+  {"id": "gi-lightning", "round": "gi", "difficulty": 1, "q": "How often does lightning strike the same place twice?", "options": ["Often: tall buildings get hit many times a year", "Never", "Once a century at most", "Only during the same storm"], "answer": 0, "trap": 1, "fact": "Lightning favours tall, pointed, conductive things, so it keeps coming back. The Empire State Building is struck around twenty times a year."},
+  {"id": "gi-largest-desert", "round": "gi", "difficulty": 1, "q": "What is the largest desert in the world?", "options": ["Antarctica", "The Sahara", "The Gobi", "The Arabian Desert"], "answer": 0, "trap": 1, "fact": "A desert is defined by how little precipitation it gets, not by heat or sand. Antarctica gets almost none and covers about 14 million km²; the Arctic comes second. The Sahara is the largest hot desert."},
+  {"id": "gi-goldfish-memory", "round": "gi", "difficulty": 1, "q": "How long is a goldfish's memory?", "options": ["Months", "Three seconds", "Ten seconds", "A day"], "answer": 0, "trap": 1, "fact": "Goldfish can be trained to respond to sounds, lights and feeding times, and experiments show they remember those things for months."},
+  {"id": "gi-visible-from-moon", "round": "gi", "difficulty": 1, "q": "Which man-made structure can you see from the Moon with the naked eye?", "options": ["None of them", "The Great Wall of China", "The Pyramids of Giza", "The Palm Jumeirah in Dubai"], "answer": 0, "trap": 1, "fact": "From the Moon you can make out continents, clouds and oceans, and nothing built by people. The Great Wall is long but only a few metres wide, and hard to spot even from low Earth orbit."},
+  {"id": "gi-viking-helmets", "round": "gi", "difficulty": 1, "q": "What did Viking warriors have on their helmets?", "options": ["Nothing in particular: they were plain", "Horns", "Wings", "Antlers"], "answer": 0, "trap": 1, "fact": "No horned Viking battle helmet has ever been found. The horns took off in the 19th century, helped along by costume designs for Wagner's Ring cycle in 1876."},
+  {"id": "gi-capital-australia", "round": "gi", "difficulty": 1, "q": "What is the capital of Australia?", "options": ["Canberra", "Sydney", "Melbourne", "Perth"], "answer": 0, "trap": 1, "fact": "Canberra was purpose-built as a compromise because Sydney and Melbourne couldn't agree which of them should be the capital. Parliament moved there in 1927."},
+  {"id": "gi-bats-blind", "round": "gi", "difficulty": 1, "q": "How good is a bat's eyesight?", "options": ["They can see, and many see well", "They're blind", "They see only in infrared", "They can only tell light from dark"], "answer": 0, "trap": 1, "fact": "No bat is blind. Many use echolocation as well as sight, and big fruit bats, which don't echolocate at all, have large eyes and excellent night vision."},
+  {"id": "gi-camel-hump", "round": "gi", "difficulty": 1, "q": "What does a camel keep in its hump?", "options": ["Fat", "Water", "Air", "Milk"], "answer": 0, "trap": 1, "fact": "The hump is a store of fat, which the camel can draw on for energy when food is scarce. Keeping fat in one place also helps it stay cool elsewhere."},
+  {"id": "gi-swallowed-gum", "round": "gi", "difficulty": 1, "q": "What happens to chewing gum if you swallow it?", "options": ["It passes through in a few days", "It stays in your stomach for seven years", "It dissolves completely", "It wraps around your intestines"], "answer": 0, "trap": 1, "fact": "The gum base isn't digested, but it moves through the gut and comes out like anything else. Only swallowing a lot at once is a problem."},
+  {"id": "gi-ten-percent-brain", "round": "gi", "difficulty": 1, "q": "How much of your brain do you use?", "options": ["Virtually all of it", "About 10%", "About 50%", "Around a third"], "answer": 0, "trap": 1, "fact": "Brain scans show activity across the whole brain over a day, and damage to almost any part causes problems. There is no dormant 90% waiting to be unlocked."},
+  {"id": "gi-black-box", "round": "gi", "difficulty": 1, "q": "What colour is an aircraft's black box flight recorder?", "options": ["Bright orange", "Black", "Silver", "Red and white"], "answer": 0, "trap": 1, "fact": "Flight recorders are painted bright orange so they are easier to find in wreckage."},
+  {"id": "gi-marie-antoinette", "round": "gi", "difficulty": 1, "q": "What did Marie Antoinette famously say when told the poor had no bread?", "options": ["There's no evidence she said anything about it", "\"Let them eat cake\"", "\"Let them eat bread rolls\"", "\"Then raise the price\""], "answer": 0, "trap": 1, "fact": "The line appears in Rousseau's Confessions, put in the mouth of \"a great princess\". He wrote it when Marie Antoinette was about ten and still living in Austria."},
+  {"id": "gi-seasons", "round": "gi", "difficulty": 1, "q": "What causes the seasons on Earth?", "options": ["The tilt of Earth's axis", "Earth being closer to the Sun in summer", "Changes in the Sun's brightness", "The Moon's orbit"], "answer": 0, "trap": 1, "fact": "Earth is actually closest to the Sun in early January, in the middle of the northern winter. Seasons come from the 23.4° tilt, which changes how directly sunlight hits each hemisphere."},
+  {"id": "gi-vein-blood", "round": "gi", "difficulty": 1, "q": "What colour is the blood in your veins?", "options": ["Dark red", "Blue", "Purple", "Green"], "answer": 0, "trap": 1, "fact": "Human blood is always red: bright red with oxygen, darker red without. Veins look blue because of how skin scatters and absorbs light."},
+  {"id": "gi-ostrich", "round": "gi", "difficulty": 1, "q": "What does an ostrich do when it's frightened?", "options": ["Runs away, fast", "Buries its head in the sand", "Plays dead", "Hides its head under a wing"], "answer": 0, "trap": 1, "fact": "Ostriches can run at about 70 km/h and kick hard. The myth may come from them lowering their heads to the ground to turn the eggs in their nests, which are holes dug in the sand."},
+  {"id": "gi-frankenstein", "round": "gi", "difficulty": 1, "q": "In Mary Shelley's novel, what is Frankenstein's monster called?", "options": ["He's never given a name", "Frankenstein", "Adam Frankenstein", "Igor"], "answer": 0, "trap": 1, "fact": "Victor Frankenstein is the scientist. His creation is called the creature, the daemon, the wretch and so on, but never given a name. Igor doesn't appear in the book either."},
+  {"id": "gi-air-gas", "round": "gi", "difficulty": 1, "q": "What is the most common gas in the air we breathe?", "options": ["Nitrogen", "Oxygen", "Carbon dioxide", "Hydrogen"], "answer": 0, "trap": 1, "fact": "Air is about 78% nitrogen and 21% oxygen. Carbon dioxide is around 0.04%."},
+  {"id": "gi-hundred-years-war", "round": "gi", "difficulty": 1, "q": "How long did the Hundred Years' War last?", "options": ["116 years", "100 years", "99 years", "81 years"], "answer": 0, "trap": 1, "fact": "It ran from 1337 to 1453, with long truces in between. The name was given to it by historians centuries later."},
+  {"id": "gi-deadliest-animal", "round": "gi", "difficulty": 1, "q": "Which animal kills the most people each year?", "options": ["The mosquito", "The shark", "The snake", "The lion"], "answer": 0, "trap": 1, "fact": "By spreading malaria, dengue and other diseases, mosquitoes are linked to hundreds of thousands of deaths a year. Sharks kill around ten people a year."},
+  {"id": "gi-koala-bear", "round": "gi", "difficulty": 1, "q": "What kind of animal is a koala bear?", "options": ["A marsupial", "A bear", "A rodent", "A primate"], "answer": 0, "trap": 1, "fact": "Koalas aren't bears at all. They're marsupials, like kangaroos, and carry their young in a pouch. European settlers called them bears because of how they looked."},
+  {"id": "gi-big-ben", "round": "gi", "difficulty": 1, "q": "What is Big Ben?", "options": ["The big bell", "The clock tower", "The clock face", "The minute hand"], "answer": 0, "trap": 1, "fact": "Big Ben is the nickname of the Great Bell inside the tower. The tower was called the Clock Tower until 2012, when it was renamed the Elizabeth Tower."},
+  {"id": "gi-dinosaurs-humans", "round": "gi", "difficulty": 1, "q": "How long after the dinosaurs died out did humans appear?", "options": ["About 66 million years", "They lived at the same time", "About 1 million years", "About 10,000 years"], "answer": 0, "trap": 1, "fact": "The non-bird dinosaurs died out about 66 million years ago, and our species appeared about 300,000 years ago. Birds are surviving dinosaurs, though, so we do share the planet with some."},
+  {"id": "gi-polar-bear-skin", "round": "gi", "difficulty": 2, "q": "What colour is a polar bear's skin?", "options": ["Black", "White", "Pink", "Pale grey"], "answer": 0, "trap": 1, "fact": "Under the fur the skin is black, which helps absorb heat. The fur isn't really white either: each hair is translucent and scatters light, so it looks white."},
+  {"id": "gi-napoleon", "round": "gi", "difficulty": 2, "q": "How tall was Napoleon?", "options": ["About average for his time", "Unusually short", "Unusually tall", "Nobody recorded it"], "answer": 0, "trap": 1, "fact": "He was recorded as 5 foot 2 in French units, which is about 5 foot 7 (1.70 m) in English measurements: average or slightly above for a Frenchman of his day. British cartoonists did the rest."},
+  {"id": "gi-hottest-planet", "round": "gi", "difficulty": 2, "q": "Which is the hottest planet in the Solar System?", "options": ["Venus", "Mercury", "Mars", "Jupiter"], "answer": 0, "trap": 1, "fact": "Venus has a thick carbon dioxide atmosphere that traps heat, keeping its surface around 465 °C, hotter than Mercury even though Mercury is closer to the Sun."},
+  {"id": "gi-elementary", "round": "gi", "difficulty": 2, "q": "In Conan Doyle's stories, who says \"Elementary, my dear Watson\"?", "options": ["Nobody: the line never appears", "Sherlock Holmes", "Mycroft Holmes", "Inspector Lestrade"], "answer": 0, "trap": 1, "fact": "Holmes says \"Elementary\" and \"my dear Watson\" separately, but never together in the original stories. The full phrase comes from later adaptations."},
+  {"id": "gi-tallest-mountain", "round": "gi", "difficulty": 2, "q": "Measured from base to summit, which is the tallest mountain on Earth?", "options": ["Mauna Kea", "Mount Everest", "K2", "Kilimanjaro"], "answer": 0, "trap": 1, "fact": "Everest's summit is the highest above sea level, but Mauna Kea in Hawaii rises over 10,000 m from its base on the ocean floor, more than a kilometre taller than Everest."},
+  {"id": "gi-bull-red", "round": "gi", "difficulty": 2, "q": "What makes a bull charge at a matador's cape?", "options": ["The way it moves", "The colour red", "The smell of the cloth", "The noise of the crowd"], "answer": 0, "trap": 1, "fact": "Cattle are red-green colour blind. In tests bulls charge capes of any colour that are waved at them and ignore a still red one."},
+  {"id": "gi-carrots", "round": "gi", "difficulty": 2, "q": "What colour were the first cultivated carrots?", "options": ["Purple or yellow", "Orange", "Red", "Green"], "answer": 0, "trap": 1, "fact": "Early carrots grown in Central Asia were purple and yellow. Orange varieties were bred much later, and Dutch growers made them the standard."},
+  {"id": "gi-states-of-matter", "round": "gi", "difficulty": 2, "q": "How many states of matter are there?", "options": ["More than three: plasma counts, and there are others", "Three: solid, liquid and gas", "Two", "Exactly one"], "answer": 0, "trap": 1, "fact": "Plasma, the state stars are made of, is the most common state of visible matter in the universe. Physicists also make exotic states in the lab, such as Bose–Einstein condensates."},
+  {"id": "gi-golden-gate", "round": "gi", "difficulty": 2, "q": "What colour is the Golden Gate Bridge?", "options": ["A reddish orange", "Gold", "Silver", "Bright red"], "answer": 0, "trap": 1, "fact": "The paint is called International Orange. It was chosen to stand out in San Francisco's fog and to suit the hills around it. The name comes from the Golden Gate strait, not the bridge's colour."},
+  {"id": "gi-casablanca", "round": "gi", "difficulty": 2, "q": "In the film Casablanca, who says \"Play it again, Sam\"?", "options": ["Nobody: the line isn't in the film", "Rick, played by Humphrey Bogart", "Ilsa, played by Ingrid Bergman", "Captain Renault"], "answer": 0, "trap": 1, "fact": "Ilsa says \"Play it, Sam\", and Rick later says \"If she can stand it, I can. Play it!\" The famous misquote became the title of a Woody Allen play and film."},
+  {"id": "gi-largest-organism", "round": "gi", "difficulty": 2, "q": "Which of these is the largest living thing on Earth by area?", "options": ["A honey fungus in Oregon", "The blue whale", "A giant sequoia", "A Great Barrier Reef coral colony"], "answer": 0, "trap": 1, "fact": "A single honey fungus (Armillaria) in Oregon's Blue Mountains spreads underground over roughly 9 km², and it may be thousands of years old. The blue whale is the largest animal."},
+  {"id": "gi-einstein-maths", "round": "gi", "difficulty": 2, "q": "Which school subject did Albert Einstein fail?", "options": ["Not maths: he was brilliant at it", "Maths", "Physics", "Every subject"], "answer": 0, "trap": 1, "fact": "Einstein had taught himself calculus by about fifteen. At sixteen he failed the general part of a university entrance exam, two years younger than usual, while scoring highly in maths and physics."},
+  {"id": "gi-coriolis-sink", "round": "gi", "difficulty": 2, "q": "Because of the Coriolis effect, which way does a sink drain in Australia?", "options": ["Either way: the effect is too weak in a sink", "Clockwise", "Anticlockwise", "Straight down, with no swirl"], "answer": 0, "trap": 1, "fact": "The Coriolis effect steers hurricanes, but in a sink it's swamped by the shape of the basin and how the water was moving to begin with. Sinks in both hemispheres drain both ways."},
+  {"id": "gi-titanic-port", "round": "gi", "difficulty": 2, "q": "Where did the Titanic set off from on its maiden voyage?", "options": ["Southampton", "Belfast", "Liverpool", "New York"], "answer": 0, "trap": 1, "fact": "The Titanic was built in Belfast and registered in Liverpool, but its maiden voyage began at Southampton on 10 April 1912, calling at Cherbourg and Queenstown (now Cobh)."},
+  {"id": "gi-tiger-skin", "round": "gi", "difficulty": 2, "q": "What does a tiger look like with its fur shaved off?", "options": ["Still striped", "Plain orange", "Plain black", "Pale pink"], "answer": 0, "trap": 1, "fact": "Tiger skin is striped too: the dark stripes are in the skin as well as the fur. Like fingerprints, every tiger's pattern is different."},
+  {"id": "gi-everest-country", "round": "gi", "difficulty": 2, "q": "Which country is Mount Everest in?", "options": ["Two: it's on the border of Nepal and China", "Nepal", "India", "Bhutan"], "answer": 0, "trap": 1, "fact": "The border between Nepal and the Tibet region of China runs across the summit. Climbers go up from both sides."},
+  {"id": "gi-liberty-colour", "round": "gi", "difficulty": 2, "q": "What colour was the Statue of Liberty when it was unveiled in 1886?", "options": ["Copper brown", "Green", "White", "Gold"], "answer": 0, "trap": 1, "fact": "Its skin is thin copper. Air and rain turned it green over roughly the next thirty years, and the green layer, or patina, now protects the metal underneath."},
+  {"id": "gi-medieval-earth", "round": "gi", "difficulty": 2, "q": "What shape did educated people in medieval Europe think the Earth was?", "options": ["Round", "Flat", "A cube", "Shaped like a dish"], "answer": 0, "trap": 1, "fact": "Scholars had known the Earth was a sphere since the ancient Greeks, and medieval texts said so. The idea that they believed in a flat Earth mostly dates from the 1800s."},
+  {"id": "gi-rainbow-colours", "round": "gi", "difficulty": 2, "q": "How many colours are there in a rainbow?", "options": ["It's a continuous blend: the number is a choice", "Seven", "Six", "Twelve"], "answer": 0, "trap": 1, "fact": "Isaac Newton picked seven, adding orange and indigo, partly to match the seven notes of a musical scale. Many cultures count five or six."},
+  {"id": "gi-hair-after-death", "round": "gi", "difficulty": 2, "q": "What happens to your hair and nails after you die?", "options": ["They stop growing", "They keep growing for days", "They fall out at once", "They turn white"], "answer": 0, "trap": 1, "fact": "Growth needs living cells and energy. After death the skin dries out and shrinks back, which can make hair and nails look longer."},
+  {"id": "gi-fortune-cookies", "round": "gi", "difficulty": 3, "q": "Where were fortune cookies first made?", "options": ["California, based on a Japanese cracker", "China", "Hong Kong", "Singapore"], "answer": 0, "trap": 1, "fact": "They were popularised in California in the early 1900s, probably by Japanese immigrants adapting a Japanese cracker called tsujiura senbei. They are largely unknown in China."},
+  {"id": "gi-most-pyramids", "round": "gi", "difficulty": 3, "q": "Which country has the most pyramids?", "options": ["Sudan", "Egypt", "Mexico", "Peru"], "answer": 0, "trap": 1, "fact": "The ancient Kingdom of Kush built around 200 to 255 pyramids in what is now Sudan, roughly twice as many as Egypt. They are smaller and steeper than Egypt's."},
+  {"id": "gi-chameleon", "round": "gi", "difficulty": 3, "q": "Why do chameleons mainly change colour?", "options": ["To signal mood and control temperature", "To match their background", "To attract insects", "Because they're shedding skin"], "answer": 0, "trap": 1, "fact": "Colour changes are mostly for communication, such as showing aggression or courting, and for warming up or cooling down. Their resting colours happen to blend in already."},
+  {"id": "gi-closest-planet", "round": "gi", "difficulty": 3, "q": "Averaged over time, which planet is closest to Earth?", "options": ["Mercury", "Venus", "Mars", "The Moon"], "answer": 0, "trap": 1, "fact": "Venus comes closest at its nearest, but it spends long stretches on the far side of the Sun. Mercury never strays far from the Sun, so on average it's the closest planet to Earth, and to every other planet."},
+  {"id": "gi-glass-flow", "round": "gi", "difficulty": 3, "q": "Why are some old church windows thicker at the bottom?", "options": ["They were made unevenly and fitted thick end down", "Glass slowly flows downwards over centuries", "Dirt builds up at the bottom", "Frost damage over the years"], "answer": 0, "trap": 1, "fact": "Old glassmaking couldn't make even panes, and glaziers usually put the heavier edge at the bottom. Glass at room temperature would take far longer than the age of the universe to sag noticeably."},
+  {"id": "gi-amazon-oxygen", "round": "gi", "difficulty": 3, "q": "How much of the oxygen we breathe comes from the Amazon rainforest, overall?", "options": ["Close to none", "About 20%", "About half", "About 75%"], "answer": 0, "trap": 1, "fact": "The Amazon makes huge amounts of oxygen, but its own plants, animals and microbes use almost all of it, so its net contribution is close to zero. Much of the world's oxygen comes from ocean plankton."},
+  {"id": "gi-knuckles", "round": "gi", "difficulty": 3, "q": "What makes the noise when you crack your knuckles?", "options": ["A gas bubble forming in the joint fluid", "Bones rubbing together", "Tendons snapping back", "Air escaping from the bones"], "answer": 0, "trap": 1, "fact": "Pulling the joint apart drops the pressure in the fluid, and a gas-filled cavity forms with a pop; MRI scans have filmed it happening. Studies have found no link with arthritis."},
+  {"id": "gi-crust-metal", "round": "gi", "difficulty": 3, "q": "Which metal is the most common in the Earth's crust?", "options": ["Aluminium", "Iron", "Copper", "Gold"], "answer": 0, "trap": 1, "fact": "Aluminium makes up about 8% of the crust and iron about 5%. Counting the whole planet, iron wins, because the core is mostly iron."},
+  {"id": "gi-flush-toilet", "round": "gi", "difficulty": 3, "q": "Who invented the flush toilet?", "options": ["Sir John Harington, in the 1590s", "Thomas Crapper", "Alexander Cumming", "Joseph Bramah"], "answer": 0, "trap": 1, "fact": "Harington, a godson of Elizabeth I, described his flushing privy in 1596. Thomas Crapper was a Victorian plumber who sold toilets and patented improvements, nearly 300 years later."},
+  {"id": "gi-panama-hat", "round": "gi", "difficulty": 3, "q": "Where do Panama hats come from?", "options": ["Ecuador", "Panama", "Cuba", "Mexico"], "answer": 0, "trap": 1, "fact": "They're woven in Ecuador from toquilla palm. The name stuck because they were shipped through Panama, and workers building the Panama Canal wore them."},
+  {"id": "gi-cleopatra-greek", "round": "gi", "difficulty": 3, "q": "What nationality was Cleopatra?", "options": ["Greek", "Egyptian", "Roman", "Persian"], "answer": 0, "trap": 1, "fact": "She belonged to the Ptolemies, a Macedonian Greek dynasty that ruled Egypt for nearly 300 years after Alexander the Great. She was said to be the first of them to learn Egyptian."},
+  {"id": "gi-sun-colour", "round": "gi", "difficulty": 3, "q": "What colour is the Sun?", "options": ["White", "Yellow", "Orange", "Red"], "answer": 0, "trap": 1, "fact": "The Sun gives off all visible colours, which together look white, as astronauts see it from space. It looks yellow or orange from the ground because the atmosphere scatters away some of the blue."},
+  {"id": "gi-guillotine", "round": "gi", "difficulty": 3, "q": "Who invented the guillotine?", "options": ["Not Dr Guillotin: he only proposed a humane method", "Dr Joseph-Ignace Guillotin", "Maximilien Robespierre", "King Louis XVI"], "answer": 0, "trap": 1, "fact": "Guillotin, who opposed the death penalty, argued that if France was going to execute people it should be quick and the same for everyone. Surgeon Antoine Louis designed the machine and Tobias Schmidt built it. Similar machines had existed for centuries."},
+  {"id": "gi-turkey-bird", "round": "gi", "difficulty": 3, "q": "Where do turkeys (the birds) originally come from?", "options": ["North America", "Turkey", "India", "Spain"], "answer": 0, "trap": 1, "fact": "Turkeys were domesticated in Mexico and brought to Europe in the 1500s. English speakers mixed them up with guineafowl, which were imported through Turkey, and the name stuck."},
+  {"id": "m-flying-mammal", "round": "main", "difficulty": 1, "q": "What is the only mammal capable of true flight?", "options": ["The bat", "The flying squirrel", "The colugo (flying lemur)", "The sugar glider"], "answer": 0, "trap": 1, "fact": "Flying squirrels, colugos and sugar gliders only glide. Bats are the only mammals that flap to gain height and stay airborne."},
+  {"id": "m-crows", "round": "main", "difficulty": 1, "q": "What is the collective noun for a group of crows?", "options": ["A murder", "A parliament", "An unkindness", "A charm"], "answer": 0, "trap": null, "fact": "A parliament is for owls, an unkindness for ravens and a charm for goldfinches. Many of these names come from late-medieval hunting books and were never everyday words."},
+  {"id": "m-shark-bones", "round": "main", "difficulty": 1, "q": "How many bones does a shark have?", "options": ["None", "About 100", "About 200, like us", "About 300"], "answer": 0, "trap": null, "fact": "A shark's skeleton is made of cartilage, the same flexible stuff as your nose and ears. That makes it lighter and helps sharks stay buoyant."},
+  {"id": "m-mars-moons", "round": "main", "difficulty": 1, "q": "How many moons does Mars have?", "options": ["Two", "None", "One", "Twelve"], "answer": 0, "trap": null, "fact": "Phobos and Deimos, named after the Greek words for fear and dread, are small lumpy objects possibly captured from the asteroid belt. Phobos is slowly spiralling inwards."},
+  {"id": "m-jupiter", "round": "main", "difficulty": 1, "q": "What is the largest planet in the Solar System?", "options": ["Jupiter", "Saturn", "Neptune", "Uranus"], "answer": 0, "trap": null, "fact": "Jupiter is more than twice as massive as all the other planets put together, and over 1,300 Earths would fit inside it."},
+  {"id": "m-joey", "round": "main", "difficulty": 1, "q": "What is a baby kangaroo called?", "options": ["A joey", "A kit", "A pup", "A cub"], "answer": 0, "trap": null, "fact": "A newborn kangaroo is about the size of a jellybean. It crawls into its mother's pouch and stays there for months."},
+  {"id": "m-antarctica-people", "round": "main", "difficulty": 1, "q": "Which continent has no permanent native population?", "options": ["Antarctica", "Australia", "South America", "Europe"], "answer": 0, "trap": null, "fact": "Only scientists and support staff live in Antarctica, a few thousand of them in summer and around a thousand in winter, at research stations."},
+  {"id": "m-diamond", "round": "main", "difficulty": 1, "q": "What is the hardest natural substance?", "options": ["Diamond", "Granite", "Steel", "Quartz"], "answer": 0, "trap": null, "fact": "Diamond is pure carbon, the same element as pencil graphite, just with the atoms arranged differently. Steel isn't natural, and it's much softer."},
+  {"id": "m-snowflake", "round": "main", "difficulty": 1, "q": "How many sides or points does a snowflake usually have?", "options": ["Six", "Four", "Five", "Eight"], "answer": 0, "trap": null, "fact": "Water molecules lock together in a six-sided pattern as they freeze, so snow crystals grow with six-fold symmetry."},
+  {"id": "m-smallest-country", "round": "main", "difficulty": 1, "q": "What is the smallest country in the world?", "options": ["Vatican City", "Monaco", "San Marino", "Liechtenstein"], "answer": 0, "trap": 1, "fact": "Vatican City covers about 0.44 km², small enough to walk across in around twenty minutes. Monaco, the second smallest, is about four times bigger."},
+  {"id": "m-adult-teeth", "round": "main", "difficulty": 1, "q": "How many teeth does an adult human usually have?", "options": ["32", "28", "24", "36"], "answer": 0, "trap": null, "fact": "That includes four wisdom teeth, which many people don't have room for and some never grow at all. Children have 20 milk teeth."},
+  {"id": "m-cheetah", "round": "main", "difficulty": 1, "q": "What is the fastest land animal?", "options": ["The cheetah", "The lion", "The pronghorn", "The greyhound"], "answer": 0, "trap": null, "fact": "Cheetahs can reach roughly 100 km/h in short bursts. The pronghorn, a North American antelope, is slower but can keep up a high speed for far longer."},
+  {"id": "m-native-speakers", "round": "main", "difficulty": 1, "q": "Which language has the most native speakers?", "options": ["Mandarin Chinese", "English", "Spanish", "Hindi"], "answer": 0, "trap": 1, "fact": "Mandarin has over 900 million native speakers. English has the most speakers overall if you count people who learned it as a second language."},
+  {"id": "m-biggest-egg", "round": "main", "difficulty": 1, "q": "Which bird lays the biggest egg?", "options": ["The ostrich", "The emu", "The albatross", "The swan"], "answer": 0, "trap": null, "fact": "Compared with the size of the bird, though, the kiwi wins: its egg can be around a fifth of the mother's weight."},
+  {"id": "m-liberty-gift", "round": "main", "difficulty": 1, "q": "Which country gave the Statue of Liberty to the United States?", "options": ["France", "Britain", "Spain", "Italy"], "answer": 0, "trap": null, "fact": "It was a gift from the people of France, dedicated in 1886. Gustave Eiffel, of the Eiffel Tower, designed the iron framework inside."},
+  {"id": "m-sistine", "round": "main", "difficulty": 1, "q": "Who painted the ceiling of the Sistine Chapel?", "options": ["Michelangelo", "Leonardo da Vinci", "Raphael", "Botticelli"], "answer": 0, "trap": null, "fact": "Michelangelo painted it from 1508 to 1512, standing on scaffolding he designed rather than lying on his back. He thought of himself as a sculptor, not a painter."},
+  {"id": "m-bakers-dozen", "round": "main", "difficulty": 1, "q": "How many is a baker's dozen?", "options": ["13", "12", "14", "24"], "answer": 0, "trap": null, "fact": "Medieval English bakers faced harsh penalties for selling short weight, so many threw in an extra loaf to be safe."},
+  {"id": "m-largest-organ", "round": "main", "difficulty": 1, "q": "What is the largest organ of the human body?", "options": ["The skin", "The liver", "The lungs", "The brain"], "answer": 0, "trap": 1, "fact": "An adult's skin covers about 2 m² and weighs several kilos. The liver is the largest organ inside the body."},
+  {"id": "m-backwards-bird", "round": "main", "difficulty": 1, "q": "Which bird can fly backwards?", "options": ["The hummingbird", "The swift", "The kingfisher", "The robin"], "answer": 0, "trap": null, "fact": "Hummingbirds can hover, fly backwards and even briefly upside down. Their wings swing in a figure-of-eight, beating dozens of times a second."},
+  {"id": "m-wombat", "round": "main", "difficulty": 2, "q": "What shape is wombat poo?", "options": ["Cubes", "Spirals", "Flat discs", "Perfect spheres"], "answer": 0, "trap": null, "fact": "The last part of a wombat's intestine has stiffer and softer sections that shape the droppings into cubes. Wombats leave them on rocks and logs to mark territory, and cubes don't roll off."},
+  {"id": "m-octopus-hearts", "round": "main", "difficulty": 2, "q": "How many hearts does an octopus have?", "options": ["Three", "One", "Two", "Eight"], "answer": 0, "trap": null, "fact": "Two hearts pump blood through the gills and a third pumps it round the body. Their blood is blue, because it carries oxygen using copper rather than iron."},
+  {"id": "m-banana-berry", "round": "main", "difficulty": 2, "q": "Which of these is a berry, botanically speaking?", "options": ["Banana", "Strawberry", "Raspberry", "Blackberry"], "answer": 0, "trap": 1, "fact": "To a botanist a berry is a fleshy fruit grown from a single ovary, so bananas, grapes, tomatoes and even aubergines count. Strawberries, raspberries and blackberries don't."},
+  {"id": "m-first-orbit", "round": "main", "difficulty": 2, "q": "What was the first animal to orbit the Earth?", "options": ["Laika the dog", "Fruit flies", "Ham the chimpanzee", "A cat called Félicette"], "answer": 0, "trap": 1, "fact": "Fruit flies were the first animals sent into space, in 1947, but they went up and came straight back down. Laika was the first to go into orbit, aboard Sputnik 2 in 1957."},
+  {"id": "m-scotland-animal", "round": "main", "difficulty": 2, "q": "What is the national animal of Scotland?", "options": ["The unicorn", "The red deer", "The golden eagle", "The Highland cow"], "answer": 0, "trap": null, "fact": "The unicorn has been a Scottish heraldic symbol since at least the 1400s, and it still holds up one side of the royal coat of arms used in Scotland."},
+  {"id": "m-shortest-war", "round": "main", "difficulty": 2, "q": "How long did the shortest war in recorded history last?", "options": ["Under an hour", "Six days", "A single day", "Two weeks"], "answer": 0, "trap": 1, "fact": "The Anglo-Zanzibar War of 1896 lasted roughly 38 to 45 minutes before the Sultan's side surrendered. The Six-Day War, in 1967, was long by comparison."},
+  {"id": "m-widest", "round": "main", "difficulty": 2, "q": "Which of these is the widest?", "options": ["Russia", "Pluto", "Australia", "The Moon"], "answer": 0, "trap": 1, "fact": "Russia stretches about 9,000 km from west to east. Australia is about 4,000 km across, the Moon 3,474 km and Pluto only about 2,377 km."},
+  {"id": "m-hippo-phobia", "round": "main", "difficulty": 2, "q": "What is hippopotomonstrosesquippedaliophobia the fear of?", "options": ["Long words", "Hippopotamuses", "Monsters", "Horses"], "answer": 0, "trap": 1, "fact": "It's a joke word built from \"sesquipedalian\", meaning long-worded. Calling the fear of long words that is deliberately cruel."},
+  {"id": "m-state-letter", "round": "main", "difficulty": 2, "q": "Which letter doesn't appear in the name of any US state?", "options": ["Q", "Z", "J", "X"], "answer": 0, "trap": 1, "fact": "Z is in Arizona, J in New Jersey and X in Texas and New Mexico. Q is the only letter missing from all fifty."},
+  {"id": "m-elephant-jump", "round": "main", "difficulty": 2, "q": "Which of these animals can't jump?", "options": ["The elephant", "The horse", "The goat", "The kangaroo"], "answer": 0, "trap": null, "fact": "Adult elephants are too heavy, and their leg bones point straight down without the springy angles jumping needs. Even running, they always keep one foot on the ground."},
+  {"id": "m-canada-lakes", "round": "main", "difficulty": 2, "q": "Which country has the most lakes?", "options": ["Canada", "Finland", "Sweden", "Russia"], "answer": 0, "trap": 1, "fact": "Finland is called the land of a thousand lakes, but Canada has more lakes than the rest of the world put together, possibly more than half of all the lakes on Earth."},
+  {"id": "m-sharks-trees", "round": "main", "difficulty": 2, "q": "Which of these appeared on Earth first?", "options": ["Sharks", "Trees", "Dinosaurs", "Flowers"], "answer": 0, "trap": 1, "fact": "The earliest sharks date back around 450 million years. The first trees appeared about 385 million years ago, dinosaurs about 230 million and flowering plants later still."},
+  {"id": "m-cleopatra", "round": "main", "difficulty": 2, "q": "Which was closer in time to Cleopatra?", "options": ["The first Moon landing", "The building of the Great Pyramid of Giza", "They're about the same distance"], "answer": 0, "trap": 1, "fact": "The Great Pyramid was built around 2560 BC, about 2,500 years before Cleopatra died in 30 BC. The Moon landing in 1969 was about 2,000 years after her."},
+  {"id": "m-common-bird", "round": "main", "difficulty": 2, "q": "What is the most numerous bird in the world?", "options": ["The chicken", "The house sparrow", "The pigeon", "The starling"], "answer": 0, "trap": 1, "fact": "There are over 20 billion chickens alive at any one time, several for every human. The commonest wild birds number in the billions, not tens of billions."},
+  {"id": "m-most-moons", "round": "main", "difficulty": 2, "q": "Which planet has the most known moons?", "options": ["Saturn", "Jupiter", "Uranus", "Earth"], "answer": 0, "trap": 1, "fact": "Saturn pulled clearly ahead in 2025, when astronomers announced 128 new moons and took its total to 274. Most are small captured rocks only a few kilometres across."},
+  {"id": "m-giraffe-tongue", "round": "main", "difficulty": 2, "q": "What colour is a giraffe's tongue?", "options": ["Dark blue-purple", "Pink", "Yellow", "Orange"], "answer": 0, "trap": null, "fact": "Giraffe tongues are up to about 50 cm long and dark at the front, possibly to protect them from sunburn while the giraffe spends hours eating."},
+  {"id": "m-lego-wood", "round": "main", "difficulty": 2, "q": "Before plastic bricks, what did the LEGO company make?", "options": ["Wooden toys", "Furniture", "Bicycles", "Board games"], "answer": 0, "trap": null, "fact": "Ole Kirk Christiansen, a Danish carpenter, made wooden toys from 1932. The company's first plastic bricks appeared in 1949. The name comes from \"leg godt\", Danish for \"play well\"."},
+  {"id": "m-earths-in-sun", "round": "main", "difficulty": 2, "q": "Roughly how many Earths would fit inside the Sun?", "options": ["About 1.3 million", "About 1,000", "About 100", "About 10 billion"], "answer": 0, "trap": null, "fact": "The Sun is about 109 times wider than Earth, and volume grows with the cube of width. Even so, it's a fairly ordinary star."},
+  {"id": "m-sunlight-time", "round": "main", "difficulty": 2, "q": "How long does sunlight take to reach Earth?", "options": ["About 8 minutes", "Instantly", "About 8 seconds", "About 8 hours"], "answer": 0, "trap": null, "fact": "Light travels at about 300,000 km a second and the Sun is about 150 million km away, so you always see the Sun as it was about 8 minutes and 20 seconds ago."},
+  {"id": "m-liver-regrow", "round": "main", "difficulty": 2, "q": "Which human organ can grow back after part of it is removed?", "options": ["The liver", "The heart", "The kidney", "The brain"], "answer": 0, "trap": null, "fact": "The liver can regrow to full size from as little as about a quarter of its original tissue. That's what makes living-donor liver transplants possible."},
+  {"id": "m-longest-coastline", "round": "main", "difficulty": 2, "q": "Which country has the longest coastline?", "options": ["Canada", "Russia", "Australia", "Norway"], "answer": 0, "trap": 1, "fact": "Canada's coastline is over 200,000 km, thanks to its thousands of Arctic islands. That's several times longer than Russia's."},
+  {"id": "m-smallest-bone", "round": "main", "difficulty": 2, "q": "Where is the smallest bone in the human body?", "options": ["In the ear", "In the little toe", "In the nose", "In the little finger"], "answer": 0, "trap": null, "fact": "The stapes, or stirrup, in the middle ear is about 3 mm long. It passes sound vibrations on to the inner ear."},
+  {"id": "m-baby-bones", "round": "main", "difficulty": 2, "q": "About how many bones does a newborn baby have?", "options": ["About 300", "206, the same as an adult", "About 100", "About 150"], "answer": 0, "trap": null, "fact": "Many of them, like the plates of the skull and parts of the spine, fuse together as the child grows, leaving most adults with 206."},
+  {"id": "m-coffee", "round": "main", "difficulty": 2, "q": "Which country grows the most coffee?", "options": ["Brazil", "Colombia", "Ethiopia", "Italy"], "answer": 0, "trap": 1, "fact": "Brazil grows around a third of the world's coffee. Ethiopia is where coffee comes from originally, and Vietnam is the second-biggest producer."},
+  {"id": "m-longest-pregnancy", "round": "main", "difficulty": 2, "q": "Which mammal has the longest pregnancy?", "options": ["The African elephant", "The blue whale", "The giraffe", "The human"], "answer": 0, "trap": null, "fact": "Elephant pregnancies last about 22 months. The calf weighs around 100 kg at birth and can stand within an hour or so."},
+  {"id": "m-radioactive-banana", "round": "main", "difficulty": 2, "q": "Which of these everyday foods is slightly radioactive?", "options": ["Bananas", "Apples", "White bread", "Rice"], "answer": 0, "trap": null, "fact": "Bananas are rich in potassium, and a tiny fraction of natural potassium is radioactive potassium-40. You'd need to eat millions of bananas at once for it to matter."},
+  {"id": "m-uranus-tilt", "round": "main", "difficulty": 2, "q": "Which planet spins on its side?", "options": ["Uranus", "Saturn", "Mars", "Neptune"], "answer": 0, "trap": null, "fact": "Uranus is tilted about 98°, probably after a huge collision long ago. Each pole gets about 42 years of continuous sunlight, then 42 years of darkness."},
+  {"id": "m-aglet", "round": "main", "difficulty": 2, "q": "What is the plastic or metal tip on the end of a shoelace called?", "options": ["An aglet", "A ferrule", "A grommet", "An eyelet"], "answer": 0, "trap": null, "fact": "The word comes from the Old French aguillette, meaning a little needle. Aglets stop the lace fraying and make it easier to thread."},
+  {"id": "m-fastest-bird", "round": "main", "difficulty": 2, "q": "What is the fastest animal on Earth?", "options": ["The peregrine falcon, in a dive", "The cheetah", "The sailfish", "The golden eagle, flying level"], "answer": 0, "trap": 1, "fact": "Diving after prey, peregrines have been clocked at over 320 km/h, about three times faster than a sprinting cheetah."},
+  {"id": "m-egg-mammal", "round": "main", "difficulty": 2, "q": "Which of these mammals lays eggs?", "options": ["The echidna", "The wombat", "The armadillo", "The hedgehog"], "answer": 0, "trap": null, "fact": "Echidnas and the platypus are the only living egg-laying mammals, called monotremes. The mothers still feed their young on milk, which seeps from patches of skin rather than from teats."},
+  {"id": "m-koala-fingerprints", "round": "main", "difficulty": 3, "q": "Which animal has fingerprints so like ours they could confuse a crime scene?", "options": ["The koala", "The sloth", "The raccoon", "The otter"], "answer": 0, "trap": null, "fact": "Koala fingerprints have loops and whorls very like human ones, even under a microscope. They evolved separately from ours, probably to help grip branches and leaves."},
+  {"id": "m-hippo-sweat", "round": "main", "difficulty": 3, "q": "What colour is the oily substance hippos ooze to protect their skin?", "options": ["Reddish orange", "Clear", "Green", "Milky white"], "answer": 0, "trap": null, "fact": "It is sometimes called blood sweat, though it is neither blood nor sweat. The pigments in it act as a sunscreen and help keep germs away."},
+  {"id": "m-venus-day", "round": "main", "difficulty": 3, "q": "Which planet takes longer to spin once on its axis than to go round the Sun?", "options": ["Venus", "Jupiter", "Mars", "Neptune"], "answer": 0, "trap": null, "fact": "Venus takes about 243 Earth days to turn once but only about 225 to orbit the Sun. It also spins backwards compared with most of the planets."},
+  {"id": "m-tittle", "round": "main", "difficulty": 3, "q": "What is the dot over a lowercase i or j called?", "options": ["A tittle", "A jot", "A serif", "A diaeresis"], "answer": 0, "trap": null, "fact": "A tittle is any small mark like that, which is where the phrase \"to a T\" may come from: \"to a tittle\", meaning exactly."},
+  {"id": "m-time-zones", "round": "main", "difficulty": 3, "q": "Counting overseas territories, which country uses the most time zones?", "options": ["France", "Russia", "The United States", "China"], "answer": 0, "trap": 1, "fact": "Thanks to territories from French Polynesia to Réunion, France uses 12 time zones, 13 if you count its Antarctic claim. Russia has 11. China, though it is very wide, uses only one."},
+  {"id": "m-flamingos", "round": "main", "difficulty": 3, "q": "What can a group of flamingos be called?", "options": ["A flamboyance", "A pinkness", "A parade", "A ballet"], "answer": 0, "trap": null, "fact": "Flamingos are pink because of pigments in the algae and shrimp they eat. Kept on a different diet, they gradually fade to white."},
+  {"id": "m-mars-sunset", "round": "main", "difficulty": 3, "q": "What colour is a sunset on Mars?", "options": ["Blue", "Red", "Green", "Purple"], "answer": 0, "trap": 1, "fact": "Martian daytime skies are butterscotch, but fine dust scatters blue light forward near the Sun, so sunsets glow blue. NASA's rovers have photographed them."},
+  {"id": "m-oxford-aztecs", "round": "main", "difficulty": 3, "q": "Which is older?", "options": ["Oxford University", "The Aztec city of Tenochtitlan", "They started in the same century"], "answer": 0, "trap": 1, "fact": "Teaching was going on at Oxford by 1096, and it was growing fast by 1167. Tenochtitlan, the Aztec capital, wasn't founded until 1325."},
+  {"id": "m-croissant", "round": "main", "difficulty": 3, "q": "Which country did the croissant's crescent-shaped ancestor come from?", "options": ["Austria", "France", "Italy", "Belgium"], "answer": 0, "trap": 1, "fact": "The croissant grew out of the Austrian kipferl. An Austrian, August Zang, opened a Viennese bakery in Paris around 1838, and French bakers later made it with flaky puff pastry."},
+  {"id": "m-pac-man", "round": "main", "difficulty": 3, "q": "What was the arcade character Pac-Man originally called in Japan?", "options": ["Puck-Man", "Munch-Man", "Paku", "Yellow-Man"], "answer": 0, "trap": null, "fact": "The name comes from \"paku paku\", the Japanese sound for munching. It was changed for America over fears vandals would scratch out part of the P on arcade cabinets."},
+  {"id": "m-loudest-animal", "round": "main", "difficulty": 3, "q": "Which animal makes the loudest sound of any living creature?", "options": ["The sperm whale", "The lion", "The howler monkey", "The elephant"], "answer": 0, "trap": null, "fact": "Sperm whale clicks have been measured at around 230 decibels underwater. Underwater decibels aren't directly comparable with those in air, but either way the clicks are extraordinarily loud."},
+  {"id": "m-mercury-day", "round": "main", "difficulty": 3, "q": "How long is a day on Mercury, from one sunrise to the next?", "options": ["About 176 Earth days", "24 hours", "About 59 Earth days", "About 88 Earth days"], "answer": 0, "trap": null, "fact": "Mercury spins once every 59 Earth days and goes round the Sun every 88, and the two combine so that sunrise to sunrise takes about 176 days: two of its years."},
+  {"id": "m-triskaidekaphobia", "round": "main", "difficulty": 3, "q": "What is triskaidekaphobia a fear of?", "options": ["The number 13", "Triangles", "Three-legged animals", "Fridays"], "answer": 0, "trap": null, "fact": "Many buildings skip a 13th floor and many planes have no row 13. Fear of Friday the 13th has its own name: paraskevidekatriaphobia."},
+  {"id": "m-earth-spins", "round": "main", "difficulty": 3, "q": "Measured against the stars, how many times does the Earth spin in a year?", "options": ["About 366", "365", "About 364", "12"], "answer": 0, "trap": 1, "fact": "Each day Earth also moves a little along its orbit, so it has to turn slightly more than once to face the Sun again. Over a year that adds up to one extra turn: about 366.25 spins against the stars."}
 ]
