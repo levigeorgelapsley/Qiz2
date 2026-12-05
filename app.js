@@ -9,10 +9,10 @@ const SAVE_KEY = "qiz.game.v1";
 const SEEN_KEY = "qiz.seen.v1";
 const BEST_KEY = "qiz.best.v1";
 const DIFF_KEY = "qiz.difficulty.v1";
-// Solo game types: the standard game, or General Ignorance only.
+// Solo game types: the standard game, or Everybody Knows only.
 const SOLO = {
   standard: { mainCount: 10, giCount: 5, label: "Standard" },
-  gi: { mainCount: 0, giCount: 10, label: "General Ignorance only" },
+  gi: { mainCount: 0, giCount: 10, label: "Everybody Knows only" },
 };
 const DIFFICULTIES = { easy: 1, medium: 2, hard: 3, mixed: null };
 const DIFF_LABELS = { easy: "Easy", medium: "Medium", hard: "Hard", mixed: "Mixed" };
@@ -424,8 +424,8 @@ function homeView() {
     h("p", { class: "muted" }, "The quiz where the obvious answer loses points."),
     h("button", { class: "primary wide hero", onclick: () => startSolo("standard") }, "Play now"),
     h("p", { class: "muted small center" },
-      `${SOLO.standard.mainCount} questions, then ${SOLO.standard.giCount} General Ignorance.${bestFor("standard")}`),
-    h("button", { class: "wide gi-button", onclick: () => startSolo("gi") }, "General Ignorance only"),
+      `${SOLO.standard.mainCount} questions, then ${SOLO.standard.giCount} Everybody Knows questions.${bestFor("standard")}`),
+    h("button", { class: "wide gi-button", onclick: () => startSolo("gi") }, "Everybody Knows only"),
     h("p", { class: "muted small center" },
       `${SOLO.gi.giCount} questions everyone thinks they know the answer to.${bestFor("gi")}`),
     h("button", { class: "settings-chip", onclick: openMenu }, settingsSummary(), h("span", { class: "muted" }, " · change")),
@@ -483,7 +483,7 @@ function panelView() {
     h("div", { class: "card stack" },
       h("h2", {}, "Game"),
       seg("Main questions", "mainCount", [5, 10, 15, 20]),
-      seg("General Ignorance (final round)", "giCount", [0, 3, 5, 8]),
+      seg("Everybody Knows (final round)", "giCount", [0, 3, 5, 8]),
       h("button", { class: "settings-chip", onclick: openMenu }, settingsSummary(), h("span", { class: "muted" }, " · change")),
     ),
     h("button", {
@@ -572,7 +572,7 @@ function menuView() {
             "and the question stays open for the others."),
           h("p", {}, `Tap ★ then a name to give ${POINTS_INTERESTING} points for an interesting answer, right or wrong. ` +
             "↶ undoes the last scoring tap."),
-          h("p", {}, "The last round is General Ignorance: questions everybody thinks they know the answer to. " +
+          h("p", {}, "The last round is Everybody Knows: questions where the answer everyone \"knows\" is wrong. " +
             "Scores below zero are allowed and encouraged."),
         ),
       ),
@@ -617,7 +617,7 @@ function introView() {
   const count = state.queue.filter(x => x.round === nextRound).length;
   return [
     scoreboard({ pickable: false }),
-    h("div", { class: "big-title" }, isGi ? "General Ignorance" : "Main round"),
+    h("div", { class: "big-title" }, isGi ? "Everybody Knows" : "Main round"),
     h("div", { class: "card" },
       isGi
         ? h("p", {}, `${count} questions everyone thinks they know. The obvious answer is almost always wrong, and it costs ${-POINTS_TRAP} points.`)
@@ -673,7 +673,7 @@ function questionView() {
     h("div", { class: "meta" },
       h("span", {}, `Question ${num} of ${total}`),
       h("span", {},
-        isGi ? h("span", { class: "badge" }, "General Ignorance") : null,
+        isGi ? h("span", { class: "badge" }, "Everybody Knows") : null,
         isGi ? " · " : null,
         LEVEL_NAMES[q.difficulty] ?? ""),
     ),
@@ -714,7 +714,7 @@ function soloEndView() {
   else if (traps === 0) verdict = "Not fooled once. Suspiciously good.";
   else if (correct >= state.queue.length * 0.7) verdict = "Very interesting.";
   else verdict = "Not bad at all.";
-  const label = `${variant === "gi" ? "General Ignorance, " : ""}${DIFF_LABELS[difficulty].toLowerCase()}`;
+  const label = `${variant === "gi" ? "Everybody Knows, " : ""}${DIFF_LABELS[difficulty].toLowerCase()}`;
   const shareText = `I scored ${score} on Qiz (${label}) and fell for the obvious answer ${traps} time${traps === 1 ? "" : "s"}.`;
   return [
     h("div", { class: "big-title" }, `${score} points`),
